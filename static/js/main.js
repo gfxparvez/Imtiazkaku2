@@ -310,6 +310,7 @@ function detectLocation() {
       var lat = pos.coords.latitude;
       var lng = pos.coords.longitude;
       locationData = { lat: lat, lng: lng };
+      updateOrderMap(lat, lng);
       try {
         var r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=json');
         var d = await r.json();
@@ -359,6 +360,58 @@ function selectLocation(name, lat, lng) {
   locationData = { lat: lat, lng: lng };
   var sug = document.getElementById('locationSuggestions');
   if (sug) sug.classList.add('hidden');
+  updateOrderMap(lat, lng);
+}
+
+// ─── ORDER MAP (Leaflet / OpenStreetMap — no API key needed) ──────────────────
+var orderMap = null;
+var orderMarker = null;
+
+function initOrderMap() {
+  var mapEl = document.getElementById('locationMapEl');
+  if (!mapEl || typeof L === 'undefined') return;
+  if (orderMap) { orderMap.invalidateSize(); return; }
+  orderMap = L.map('locationMapEl', { zoomControl: true, scrollWheelZoom: false })
+    .setView([23.8103, 90.4125], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(orderMap);
+  if (locationData && locationData.lat) {
+    updateOrderMap(locationData.lat, locationData.lng);
+  }
+}
+
+function updateOrderMap(lat, lng) {
+  if (typeof L === 'undefined') return;
+  var fLat = parseFloat(lat); var fLng = parseFloat(lng);
+  if (!fLat || !fLng) return;
+  if (!orderMap) { initOrderMap(); }
+  if (!orderMap) return;
+  var latlng = [fLat, fLng];
+  var customIcon = L.divIcon({
+    html: '<div style="background:linear-gradient(135deg,#ff6b00,#ff3d00);width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 4px 14px rgba(255,107,0,0.6);"></div>',
+    iconSize: [34,34], iconAnchor: [17,34], className: ''
+  });
+  if (orderMarker) {
+    orderMarker.setLatLng(latlng);
+  } else {
+    orderMarker = L.marker(latlng, { draggable: true, icon: customIcon }).addTo(orderMap);
+    orderMarker.on('dragend', function(e) {
+      var pos = e.target.getLatLng();
+      locationData = { lat: pos.lat, lng: pos.lng };
+      fetch('https://nominatim.openstreetmap.org/reverse?lat=' + pos.lat + '&lon=' + pos.lng + '&format=json')
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var parts = [d.address && d.address.road, d.address && d.address.suburb,
+            d.address && (d.address.city_district || d.address.city || d.address.town)].filter(Boolean);
+          var addr = parts.join(', ') || (pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5));
+          var addrEl = document.getElementById('orderAddress');
+          if (addrEl) addrEl.value = addr;
+          showToast('অবস্থান আপডেট হয়েছে', 'map-marker-alt');
+        }).catch(function() {});
+    });
+  }
+  orderMap.flyTo(latlng, 15, { animate: true, duration: 1.0 });
 }
 
 // ─── CATEGORY FILTER ─────────────────────────────────────────────────────────

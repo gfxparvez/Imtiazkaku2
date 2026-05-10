@@ -146,7 +146,11 @@ def user_dashboard():
         [o for o in db.get('orders', []) if o.get('user_id') == session['user_id']],
         key=lambda x: x.get('created_at', ''), reverse=True)
     theme = get_active_theme(db)
-    return render_template('dashboard.html', user=user, orders=orders, theme=theme)
+    total_spent = sum(int(o.get('total', 0)) for o in orders)
+    delivered_count = sum(1 for o in orders if o.get('status') == 'delivered')
+    active_count = sum(1 for o in orders if o.get('status') not in ['delivered', 'cancelled'])
+    return render_template('dashboard.html', user=user, orders=orders, theme=theme,
+        total_spent=total_spent, delivered_count=delivered_count, active_count=active_count)
 
 
 @app.route('/track')
@@ -198,6 +202,8 @@ def api_track():
         'payment_method': order.get('payment_method', 'bkash'),
         'payment_status': payment_map.get(order.get('payment_status', 'pending_verification'), 'যাচাই বাকি'),
         'bkash_txid': order.get('bkash_txid', ''),
+        'lat': order.get('lat', ''),
+        'lng': order.get('lng', ''),
     }})
 
 
