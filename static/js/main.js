@@ -287,16 +287,9 @@ async function placeOrder() {
     var data = await res.json();
     if (data.require_login) { window.location.href = '/login'; return; }
     if (data.success) {
-      placedOrderId = data.order_id;
       cart = []; couponState = { code: '', discount: 0, label: '' };
       saveCart(); renderCart();
-      document.getElementById('bkashNumber').value = '';
-      document.getElementById('bkashTxid').value = '';
-      document.getElementById('successOrderId').textContent = data.order_id;
-      var trackBtn = document.getElementById('trackSuccessBtn');
-      if (trackBtn) trackBtn.href = '/track?id=' + data.order_id;
-      modalStep = 3;
-      updateModalUI();
+      window.location.href = '/order/' + data.order_id;
     } else {
       showToast(data.message || 'অর্ডার ব্যর্থ হয়েছে', 'exclamation-circle', true);
     }

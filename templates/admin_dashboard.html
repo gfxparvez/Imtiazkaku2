@@ -263,35 +263,65 @@
           <thead>
             <tr>
               <th>অর্ডার আইডি</th>
-              <th>নাম</th>
-              <th>ফোন</th>
+              <th>গ্রাহক</th>
+              <th>আইটেম</th>
               <th>মোট</th>
-              <th>কুপন</th>
-              <th>স্ট্যাটাস</th>
+              <th>bKash পেমেন্ট</th>
+              <th>অর্ডার স্ট্যাটাস</th>
               <th>তারিখ</th>
             </tr>
           </thead>
           <tbody>
             {% for order in recent_orders %}
             <tr>
-              <td><span class="order-id">{{ order.id }}</span></td>
-              <td>{{ order.name or '—' }}</td>
-              <td>{{ order.phone or '—' }}</td>
+              <td>
+                <span class="order-id">{{ order.id }}</span>
+                {% if order.address %}<div style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:3px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ order.address }}">📍 {{ order.address }}</div>{% endif %}
+              </td>
+              <td>
+                <div style="font-weight:600;">{{ order.name or '—' }}</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);">{{ order.phone or '' }}</div>
+              </td>
+              <td style="font-size:0.78rem;color:rgba(255,255,255,0.5);max-width:140px;">
+                {% for item in order.items[:2] %}{{ item.name }}×{{ item.qty }}{% if not loop.last %}, {% endif %}{% endfor %}
+                {% if order.items|length > 2 %} <span style="color:#ff6b00;">+{{ order.items|length - 2 }}</span>{% endif %}
+                {% if order.coupon %}<br/><span class="badge badge-popular" style="font-size:0.68rem;">🏷️ {{ order.coupon }}</span>{% endif %}
+              </td>
               <td class="price-tag">৳{{ order.total }}</td>
               <td>
-                {% if order.coupon %}
-                  <span class="badge badge-popular">{{ order.coupon }}</span>
-                {% else %}—{% endif %}
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  {% if order.payment_status == 'pending_verification' %}
+                  <span style="background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:50px;font-size:0.72rem;font-weight:700;display:inline-block;">⏳ যাচাই বাকি</span>
+                  {% elif order.payment_status == 'verified' %}
+                  <span style="background:#dcfce7;color:#15803d;padding:3px 9px;border-radius:50px;font-size:0.72rem;font-weight:700;display:inline-block;">✅ যাচাই হয়েছে</span>
+                  {% elif order.payment_status == 'failed' %}
+                  <span style="background:#fee2e2;color:#dc2626;padding:3px 9px;border-radius:50px;font-size:0.72rem;font-weight:700;display:inline-block;">❌ ব্যর্থ</span>
+                  {% endif %}
+                  {% if order.bkash_txid %}
+                  <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);">TxID: <span style="color:rgba(255,255,255,0.65);font-family:monospace;">{{ order.bkash_txid }}</span></div>
+                  {% endif %}
+                  {% if order.bkash_number %}
+                  <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);">bK: {{ order.bkash_number }}</div>
+                  {% endif %}
+                  {% if order.payment_status == 'pending_verification' %}
+                  <div style="display:flex;gap:4px;margin-top:2px;">
+                    <button onclick="updatePayment('{{ order.id }}','verified')" style="background:#22c55e;border:none;color:#fff;padding:4px 9px;border-radius:6px;font-size:0.7rem;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-weight:600;">✓ অনুমোদন</button>
+                    <button onclick="updatePayment('{{ order.id }}','failed')" style="background:#ef4444;border:none;color:#fff;padding:4px 9px;border-radius:6px;font-size:0.7rem;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-weight:600;">✗ বাতিল</button>
+                  </div>
+                  {% endif %}
+                </div>
               </td>
               <td>
                 <select class="status-select" onchange="updateStatus('{{ order.id }}', this.value)">
-                  <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>পেন্ডিং</option>
-                  <option value="preparing" {% if order.status == 'preparing' %}selected{% endif %}>প্রস্তুত হচ্ছে</option>
-                  <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>ডেলিভারড</option>
-                  <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>বাতিল</option>
+                  <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>⏳ পেন্ডিং</option>
+                  <option value="confirmed" {% if order.status == 'confirmed' %}selected{% endif %}>✅ নিশ্চিত</option>
+                  <option value="preparing" {% if order.status == 'preparing' %}selected{% endif %}>👨‍🍳 প্রস্তুত হচ্ছে</option>
+                  <option value="out_for_delivery" {% if order.status == 'out_for_delivery' %}selected{% endif %}>🛵 ডেলিভারিতে</option>
+                  <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>🎉 ডেলিভারড</option>
+                  <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>❌ বাতিল</option>
                 </select>
               </td>
-              <td style="color:rgba(255,255,255,0.4);font-size:0.78rem;">{{ order.created_at }}</td>
+              <td style="color:rgba(255,255,255,0.35);font-size:0.72rem;white-space:nowrap;">{{ order.created_at[:16]|replace('T','<br/>')|safe }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -455,18 +485,35 @@
   </main>
 
   <script>
+    function showAdminToast(msg, color) {
+      const t = document.createElement('div');
+      t.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:${color||'rgba(34,197,94,0.92)'};color:#fff;padding:10px 28px;border-radius:50px;font-size:0.88rem;font-weight:600;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,0.2);backdrop-filter:blur(8px);`;
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2500);
+    }
+
     function updateStatus(orderId, status) {
       fetch(`/admin/order/${orderId}/status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
       }).then(r => r.json()).then(data => {
+        if (data.success) showAdminToast('অর্ডার স্ট্যাটাস আপডেট হয়েছে ✓');
+      });
+    }
+
+    function updatePayment(orderId, paymentStatus) {
+      fetch(`/admin/order/${orderId}/payment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payment_status: paymentStatus })
+      }).then(r => r.json()).then(data => {
         if (data.success) {
-          const toast = document.createElement('div');
-          toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(34,197,94,0.9);color:#fff;padding:10px 24px;border-radius:50px;font-size:0.88rem;font-weight:600;z-index:9999;';
-          toast.textContent = 'স্ট্যাটাস আপডেট হয়েছে ✓';
-          document.body.appendChild(toast);
-          setTimeout(() => toast.remove(), 2500);
+          const msg = paymentStatus === 'verified' ? 'পেমেন্ট অনুমোদন হয়েছে ✅' : 'পেমেন্ট বাতিল হয়েছে ❌';
+          const clr = paymentStatus === 'verified' ? 'rgba(34,197,94,0.92)' : 'rgba(239,68,68,0.92)';
+          showAdminToast(msg, clr);
+          setTimeout(() => location.reload(), 1200);
         }
       });
     }

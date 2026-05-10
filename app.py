@@ -235,6 +235,17 @@ def place_order():
     return jsonify({'success': True, 'order_id': oid})
 
 
+@app.route('/order/<order_id>')
+def order_confirm(order_id):
+    db = get_db()
+    order = next((o for o in db.get('orders', []) if o['id'] == order_id.upper()), None)
+    if not order:
+        return redirect('/')
+    theme = get_active_theme(db)
+    return render_template('order_confirm.html',
+        order=order, theme=theme, settings=db.get('settings', {}))
+
+
 @app.route('/api/coupon', methods=['POST'])
 def check_coupon():
     data = request.get_json()

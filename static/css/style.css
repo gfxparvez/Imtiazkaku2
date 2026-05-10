@@ -650,3 +650,126 @@ body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: v
   .float-card-1, .float-card-2, .float-card-3 { display: none; }
   .modal-card { margin: 0.5rem; border-radius: var(--radius-lg); }
 }
+
+/* ══════════════════════════════════════════
+   PREMIUM ENHANCEMENTS
+══════════════════════════════════════════ */
+
+/* ── SHIMMER BUTTON ── */
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-20deg); transition: left 0.5s;
+}
+.btn-shimmer:hover::after { left: 140%; }
+
+/* ── GLASS CARD ── */
+.glass-card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+/* ── PREMIUM INPUT ── */
+.premium-input {
+  display: flex; align-items: center; position: relative;
+  background: #f8f8f8; border: 2px solid #eee; border-radius: 14px;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.premium-input:focus-within {
+  border-color: var(--primary); background: #fff;
+  box-shadow: 0 0 0 4px rgba(255,107,0,0.1);
+}
+.premium-input i { position: absolute; left: 16px; color: #bbb; font-size: 0.9rem; pointer-events: none; transition: color 0.25s; }
+.premium-input:focus-within i { color: var(--primary); }
+.premium-input input { flex: 1; background: transparent; border: none; outline: none; padding: 14px 16px 14px 44px; font-family: 'Hind Siliguri', sans-serif; font-size: 0.95rem; color: var(--text); }
+.premium-input input::placeholder { color: var(--text-light); }
+
+/* ── ANIMATED BADGE ── */
+.animated-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--primary-light); border: 1px solid #ffd9bf;
+  color: var(--primary); padding: 6px 16px; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 600; animation: badgePop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes badgePop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+
+/* ── PULSE DOT ── */
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; position: relative; }
+.pulse-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: rgba(34,197,94,0.4); animation: pulseDot 1.5s infinite; }
+@keyframes pulseDot { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2); opacity: 0; } }
+
+/* ── FOOD CARD PREMIUM ── */
+.food-card .food-body { padding: 1.3rem; }
+.food-card .food-badge { font-size: 0.71rem; font-weight: 700; letter-spacing: 0.03em; }
+.add-cart-btn { letter-spacing: 0.02em; }
+
+/* ── PREMIUM MODAL HEADER ── */
+.modal-header { background: linear-gradient(135deg, #fff8f5, #fff); }
+
+/* ── ORDER STATUS CHIPS ── */
+.status-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.chip-pending { background: #fef3c7; color: #92400e; }
+.chip-confirmed { background: #dbeafe; color: #1e40af; }
+.chip-preparing { background: #ede9fe; color: #5b21b6; }
+.chip-delivery { background: #fff3ed; color: var(--primary); }
+.chip-delivered { background: #dcfce7; color: #15803d; }
+.chip-payment-ok { background: #dcfce7; color: #15803d; }
+.chip-payment-pending { background: #fef3c7; color: #92400e; }
+
+/* ── CART ITEM PREMIUM ── */
+.cart-item { transition: all 0.2s; }
+.cart-item:hover { background: #fff; border-color: #ffd9bf; box-shadow: 0 2px 10px rgba(255,107,0,0.08); }
+
+/* ── SECTION DIVIDER ── */
+.section-divider { display: flex; align-items: center; gap: 1rem; margin: 2rem 0; }
+.section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-md)); }
+.section-divider span { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-weight: 500; }
+
+/* ── PREMIUM HERO BADGE ── */
+.hero-badge { animation: badgePop 0.5s 0.2s both; }
+
+/* ── BACK TO TOP ── */
+.back-top {
+  position: fixed; bottom: 90px; right: 26px; width: 44px; height: 44px;
+  background: rgba(255,255,255,0.9); border: 1px solid var(--border-md); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; color: var(--text-2);
+  font-size: 0.9rem; cursor: pointer; z-index: 800; transition: all 0.3s;
+  box-shadow: var(--shadow); backdrop-filter: blur(8px); opacity: 0; visibility: hidden;
+}
+.back-top.show { opacity: 1; visibility: visible; }
+.back-top:hover { background: var(--primary); color: #fff; border-color: transparent; transform: translateY(-3px); }
+
+/* ── NOTIFICATION TOAST PREMIUM ── */
+.toast { border-radius: 50px; font-weight: 600; backdrop-filter: blur(8px); }
+
+/* ── ORDER MODAL PREMIUM ── */
+.bkash-card { position: relative; overflow: hidden; }
+.bkash-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+
+/* ── SUCCESS STEP ── */
+@keyframes successPop { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+.success-icon { animation: successPop 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── PREMIUM WHY CARD ── */
+.why-card { cursor: default; }
+
+/* ── PREMIUM REVIEW CARD ── */
+.review-card { cursor: default; }
+
+/* ── NAV LINK PREMIUM ── */
+.nav-link { font-size: 0.9rem; }
+
+/* ── RESPONSIVE PREMIUM ── */
+@media (max-width: 600px) {
+  .hero-title { font-size: 1.8rem !important; }
+  .section-title { font-size: 1.4rem !important; }
+  .offer-title { font-size: 1.5rem !important; }
+  .al-stats { gap: 0; }
+}

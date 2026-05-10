@@ -8,97 +8,175 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Hind Siliguri', sans-serif; background: #f7f7f7; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .auth-wrap { width: 100%; max-width: 420px; }
-    .auth-brand { text-align: center; margin-bottom: 1.5rem; }
-    .auth-logo { width: 60px; height: 60px; background: linear-gradient(135deg, #ff6b00, #ff3d00); border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.8rem; box-shadow: 0 8px 24px rgba(255,107,0,0.3); }
-    .auth-brand h1 { font-size: 1.4rem; font-weight: 700; color: #ff6b00; margin-bottom: 0.2rem; }
-    .auth-brand p { font-size: 0.82rem; color: #888; }
-    .auth-card { background: #fff; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 30px rgba(0,0,0,0.1); border: 1px solid #f0f0f0; }
-    .auth-title { font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.3rem; }
-    .auth-sub { font-size: 0.84rem; color: #888; margin-bottom: 1.5rem; }
+    body { font-family: 'Hind Siliguri', sans-serif; min-height: 100vh; display: flex; background: #f7f7f7; }
+    .auth-split { display: flex; min-height: 100vh; width: 100%; }
+
+    .auth-left {
+      width: 42%; flex-shrink: 0; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #ff3d00 0%, #ff6b00 45%, #ff8c00 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 3rem;
+    }
+    .auth-left-bg { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 28px 28px; }
+    .float-emoji { position: absolute; font-size: 2.2rem; animation: floatEm 5s ease-in-out infinite; pointer-events: none; z-index: 1; }
+    .float-emoji:nth-child(1) { top: 12%; right: 14%; animation-delay: 0s; }
+    .float-emoji:nth-child(2) { top: 38%; right: 6%; animation-delay: 2s; }
+    .float-emoji:nth-child(3) { bottom: 25%; right: 10%; animation-delay: 1s; }
+    @keyframes floatEm { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
+
+    .al-brand { position: relative; z-index: 2; }
+    .al-logo { width: 52px; height: 52px; background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.35); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+    .al-title { font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 0.6rem; }
+    .al-sub { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+
+    .benefits-list { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0.9rem; }
+    .benefit-item { display: flex; align-items: center; gap: 0.9rem; }
+    .benefit-check { width: 28px; height: 28px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; flex-shrink: 0; }
+    .benefit-text { font-size: 0.88rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+
+    .al-testimonial { position: relative; z-index: 2; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 16px; padding: 1.2rem; }
+    .al-testimonial p { font-size: 0.85rem; color: rgba(255,255,255,0.9); line-height: 1.7; margin-bottom: 0.8rem; font-style: italic; }
+    .al-test-author { display: flex; align-items: center; gap: 0.6rem; }
+    .al-test-avatar { width: 32px; height: 32px; background: rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 0.85rem; }
+    .al-test-name { font-size: 0.82rem; font-weight: 700; color: #fff; }
+    .al-test-loc { font-size: 0.72rem; color: rgba(255,255,255,0.7); }
+    .al-test-stars { color: #fde68a; font-size: 0.75rem; margin-bottom: 1px; }
+
+    .auth-right { flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; padding: 2.5rem 2rem; overflow-y: auto; }
+    .auth-form-wrap { width: 100%; max-width: 400px; }
+    .auth-back { display: inline-flex; align-items: center; gap: 0.4rem; color: #aaa; font-size: 0.82rem; text-decoration: none; margin-bottom: 1.5rem; transition: color 0.2s; }
+    .auth-back:hover { color: #ff6b00; }
+    .auth-greeting { font-size: 1.5rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.3rem; }
+    .auth-hint { font-size: 0.86rem; color: #888; margin-bottom: 1.5rem; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.82rem; color: #666; margin-bottom: 5px; font-weight: 500; }
-    .input-wrap { position: relative; }
-    .input-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 0.9rem; }
-    .form-group input { width: 100%; background: #f7f7f7; border: 1.5px solid #e8e8e8; border-radius: 12px; padding: 12px 14px 12px 40px; color: #1a1a1a; font-family: 'Hind Siliguri', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
-    .form-group input:focus { border-color: #ff6b00; background: #fff; box-shadow: 0 0 0 3px rgba(255,107,0,0.1); }
-    .form-group input::placeholder { color: #bbb; }
-    .benefits { display: flex; flex-direction: column; gap: 0.4rem; background: #fff8f5; border: 1px solid #ffd9bf; border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; }
-    .benefit-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #666; }
-    .benefit-item i { color: #ff6b00; font-size: 0.75rem; width: 14px; }
-    .submit-btn { width: 100%; background: linear-gradient(135deg, #ff6b00, #ff3d00); color: #fff; border: none; padding: 14px; border-radius: 50px; font-family: 'Hind Siliguri', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 18px rgba(255,107,0,0.35); margin-top: 0.5rem; }
-    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,107,0,0.5); }
-    .auth-footer { text-align: center; margin-top: 1.4rem; font-size: 0.85rem; color: #888; }
-    .auth-footer a { color: #ff6b00; font-weight: 600; text-decoration: none; }
-    .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #dc2626; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #888; font-size: 0.85rem; text-decoration: none; margin-top: 1.2rem; transition: color 0.2s; }
-    .back-link:hover { color: #ff6b00; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: #555; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .input-field { position: relative; display: flex; align-items: center; background: #f8f8f8; border: 2px solid #eee; border-radius: 13px; transition: border-color 0.25s, box-shadow 0.25s, background 0.25s; }
+    .input-field:focus-within { border-color: #ff6b00; background: #fff; box-shadow: 0 0 0 4px rgba(255,107,0,0.1); }
+    .input-field i { position: absolute; left: 14px; color: #bbb; font-size: 0.88rem; transition: color 0.25s; pointer-events: none; }
+    .input-field:focus-within i { color: #ff6b00; }
+    .input-field input { flex: 1; background: transparent; border: none; outline: none; padding: 13px 14px 13px 40px; color: #1a1a1a; font-family: 'Hind Siliguri', sans-serif; font-size: 0.92rem; }
+    .input-field input::placeholder { color: #ccc; }
+    .input-field .toggle-pass { position: absolute; right: 12px; background: none; border: none; cursor: pointer; color: #bbb; font-size: 0.88rem; transition: color 0.2s; padding: 4px; }
+    .input-field .toggle-pass:hover { color: #ff6b00; }
+    .opt-badge { background: #f0f0f0; color: #999; font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-left: 6px; text-transform: uppercase; vertical-align: middle; }
+
+    .register-btn { width: 100%; background: linear-gradient(135deg, #ff6b00, #ff3d00); color: #fff; border: none; padding: 15px; border-radius: 13px; font-family: 'Hind Siliguri', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 0.6rem; box-shadow: 0 8px 24px rgba(255,107,0,0.4); position: relative; overflow: hidden; }
+    .register-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); transform: skewX(-20deg); transition: left 0.5s; }
+    .register-btn:hover::after { left: 140%; }
+    .register-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,107,0,0.5); }
+
+    .terms-note { font-size: 0.74rem; color: #aaa; text-align: center; margin-top: 0.8rem; line-height: 1.6; }
+    .terms-note a { color: #ff6b00; }
+    .login-link { text-align: center; margin-top: 1.5rem; font-size: 0.88rem; color: #888; }
+    .login-link a { color: #ff6b00; font-weight: 700; text-decoration: none; }
+    .error-box { background: #fee2e2; border: 1.5px solid #fca5a5; color: #dc2626; border-radius: 12px; padding: 12px 16px; font-size: 0.85rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+
+    @media (max-width: 900px) { .auth-left { display: none; } .auth-right { padding: 2rem 1.5rem; } }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="auth-wrap">
-    <div class="auth-brand">
-      <div class="auth-logo">
-        <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+<div class="auth-split">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-bg"></div>
+    <span class="float-emoji">🍜</span>
+    <span class="float-emoji">🧆</span>
+    <span class="float-emoji">🍣</span>
+
+    <div class="al-brand">
+      <div class="al-logo">
+        <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
       </div>
-      <h1>FoodCloud Premium</h1>
-      <p>প্রিমিয়াম ফুড ডেলিভারি সার্ভিস</p>
+      <div class="al-title">Join FoodCloud<br/>Premium</div>
+      <p class="al-sub">বিনামূল্যে অ্যাকাউন্ট খুলুন এবং প্রিমিয়াম সুবিধা উপভোগ করুন।</p>
     </div>
 
-    <div class="auth-card">
-      <h2 class="auth-title">নতুন অ্যাকাউন্ট তৈরি করুন 🎉</h2>
-      <p class="auth-sub">মাত্র ৩০ সেকেন্ডে নিবন্ধন সম্পন্ন করুন</p>
+    <div class="benefits-list">
+      <div class="benefit-item"><div class="benefit-check"><i class="fas fa-check"></i></div><span class="benefit-text">রিয়েল-টাইম অর্ডার ট্র্যাকিং</span></div>
+      <div class="benefit-item"><div class="benefit-check"><i class="fas fa-check"></i></div><span class="benefit-text">বিশেষ ডিসকাউন্ট কুপন</span></div>
+      <div class="benefit-item"><div class="benefit-check"><i class="fas fa-check"></i></div><span class="benefit-text">অর্ডার ইতিহাস ও রি-অর্ডার</span></div>
+      <div class="benefit-item"><div class="benefit-check"><i class="fas fa-check"></i></div><span class="benefit-text">bKash-এ নিরাপদ পেমেন্ট</span></div>
+      <div class="benefit-item"><div class="benefit-check"><i class="fas fa-check"></i></div><span class="benefit-text">২৪/৭ কাস্টমার সাপোর্ট</span></div>
+    </div>
+
+    <div class="al-testimonial">
+      <div class="al-test-stars">★★★★★</div>
+      <p>"FoodCloud Premium-এর ডেলিভারি সত্যিই অসাধারণ দ্রুত। মাত্র ২৫ মিনিটে গরম খাবার পেয়েছি!"</p>
+      <div class="al-test-author">
+        <div class="al-test-avatar">র</div>
+        <div><div class="al-test-name">রাহেলা আক্তার</div><div class="al-test-loc">মিরপুর, ঢাকা</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <a href="/" class="auth-back"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+
+      <h1 class="auth-greeting">অ্যাকাউন্ট তৈরি করুন 🎉</h1>
+      <p class="auth-hint">মাত্র ৩০ সেকেন্ডে নিবন্ধন সম্পন্ন করুন।</p>
 
       {% if error %}
       <div class="error-box"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
       {% endif %}
 
-      <div class="benefits">
-        <div class="benefit-item"><i class="fas fa-check-circle"></i> সহজ অর্ডার ট্র্যাকিং</div>
-        <div class="benefit-item"><i class="fas fa-check-circle"></i> বিশেষ ডিসকাউন্ট কুপন</div>
-        <div class="benefit-item"><i class="fas fa-check-circle"></i> অর্ডার ইতিহাস সংরক্ষণ</div>
-      </div>
-
       <form method="POST">
         <div class="form-group">
           <label>পূর্ণ নাম *</label>
-          <div class="input-wrap">
+          <div class="input-field">
             <i class="fas fa-user"></i>
-            <input type="text" name="name" placeholder="আপনার পূর্ণ নাম" required />
+            <input type="text" name="name" placeholder="আপনার পূর্ণ নাম" required autocomplete="name" />
           </div>
         </div>
+
         <div class="form-group">
           <label>মোবাইল নম্বর *</label>
-          <div class="input-wrap">
+          <div class="input-field">
             <i class="fas fa-phone"></i>
-            <input type="tel" name="phone" placeholder="০১XXXXXXXXX" required />
+            <input type="tel" name="phone" placeholder="০১XXXXXXXXX" required autocomplete="tel" />
           </div>
         </div>
+
         <div class="form-group">
-          <label>ইমেইল (ঐচ্ছিক)</label>
-          <div class="input-wrap">
+          <label>ইমেইল <span class="opt-badge">ঐচ্ছিক</span></label>
+          <div class="input-field">
             <i class="fas fa-envelope"></i>
-            <input type="email" name="email" placeholder="example@email.com" />
+            <input type="email" name="email" placeholder="example@email.com" autocomplete="email" />
           </div>
         </div>
+
         <div class="form-group">
-          <label>পাসওয়ার্ড *</label>
-          <div class="input-wrap">
+          <label>পাসওয়ার্ড * <span style="font-size:0.7rem;color:#aaa;text-transform:none;letter-spacing:0;">(কমপক্ষে ৬ অক্ষর)</span></label>
+          <div class="input-field">
             <i class="fas fa-lock"></i>
-            <input type="password" name="password" placeholder="কমপক্ষে ৬ অক্ষর" required minlength="6" />
+            <input type="password" name="password" id="regPass" placeholder="শক্তিশালী পাসওয়ার্ড" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="toggle-pass" onclick="togglePass()"><i class="fas fa-eye" id="regEyeIcon"></i></button>
           </div>
         </div>
-        <button type="submit" class="submit-btn"><i class="fas fa-user-plus mr-2"></i>অ্যাকাউন্ট তৈরি করুন</button>
+
+        <button type="submit" class="register-btn"><i class="fas fa-user-plus" style="margin-right:8px;"></i>বিনামূল্যে অ্যাকাউন্ট খুলুন</button>
+
+        <p class="terms-note">নিবন্ধন করলে আপনি আমাদের <a href="#">ব্যবহারের শর্তাবলী</a> এবং <a href="#">গোপনীয়তা নীতি</a>-তে সম্মত হচ্ছেন।</p>
       </form>
 
-      <div class="auth-footer">
+      <div class="login-link">
         ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="/login">লগইন করুন</a>
       </div>
     </div>
-    <div style="text-align:center;">
-      <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> ওয়েবসাইটে ফিরুন</a>
-    </div>
   </div>
+
+</div>
+<script>
+  function togglePass() {
+    var inp = document.getElementById('regPass');
+    var icon = document.getElementById('regEyeIcon');
+    if (inp.type === 'password') { inp.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+    else { inp.type = 'password'; icon.className = 'fas fa-eye'; }
+  }
+</script>
 </body>
 </html>
