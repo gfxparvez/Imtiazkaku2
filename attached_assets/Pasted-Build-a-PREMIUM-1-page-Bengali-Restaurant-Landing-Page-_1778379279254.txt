@@ -1,0 +1,173 @@
+Build a PREMIUM 1-page Bengali Restaurant Landing Page using Python Flask for Replit.
+
+Project Type:
+Modern Food / Restaurant Landing Page
+
+Language:
+ONLY Bengali Language
+
+Tech Stack:
+- Python Flask
+- HTML5
+- TailwindCSS
+- Vanilla JavaScript
+- Fully Replit Compatible
+
+Design Style:
+- Ultra Premium UI/UX
+- Modern Glassmorphism
+- Smooth Animations
+- Mobile First Responsive
+- Luxury Food Brand Look
+- Dark + Orange/Red Gradient Theme
+- Soft Shadows
+- Rounded Cards
+- Floating Effects
+- Smooth Scroll
+- Animated Buttons
+
+Website Sections:
+
+1. Sticky Navbar
+- Logo on left
+- Menu links
+- Mobile hamburger menu
+- Smooth scrolling navigation
+
+2. Hero Section
+- Large premium food background
+- Bengali headline
+- Subtitle
+- CTA buttons:
+   - "এখনই অর্ডার করুন"
+   - "মেনু দেখুন"
+- Floating food cards animation
+
+3. Popular Food Section
+- 6 premium food cards
+- Online images from Unsplash
+- Food image
+- Bengali food names
+- Price in BDT
+- Hover animation
+- Add to Cart style button
+
+4. Offer Banner
+- Large discount section
+- Animated gradient background
+- Bengali offer text
+- Countdown style UI
+
+5. Why Choose Us Section
+- Fast Delivery
+- Fresh Food
+- Best Quality
+- 24/7 Service
+- Premium icons
+
+6. Customer Reviews Slider
+- Auto sliding testimonials
+- Bengali reviews
+- Star ratings
+- Glassmorphism cards
+
+7. Gallery Section
+- Masonry style food gallery
+- Premium hover zoom effects
+- Online images only
+
+8. Order Process Section
+- 3 step ordering system
+- Beautiful timeline/cards
+
+9. Google Map Embed
+- Restaurant location map
+- Rounded container
+
+10. Contact Section
+- WhatsApp button
+- Phone number
+- Facebook button
+- Address in Bengali
+
+11. Footer
+- Social icons
+- Copyright
+- Smooth dark footer
+
+Required Features:
+- Fully Responsive
+- Fast Loading
+- SEO Friendly
+- Scroll Reveal Animation
+- Hover Effects
+- Smooth Transitions
+- Floating WhatsApp Button
+- Premium Bengali Typography
+- Custom Scrollbar
+- Animated Gradient Backgrounds
+- Lazy Loaded Images
+- Mobile Optimized
+- Replit Ready
+
+Use Bengali Font:
+Hind Siliguri
+
+Color Palette:
+- #ff6b00
+- #ff3d00
+- #121212
+- #1e1e1e
+- white
+
+Food Images:
+Use high quality online food images from Unsplash only.
+
+Create Full Project Structure:
+
+food-landing/
+│
+├── app.py
+├── requirements.txt
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   └── main.js
+│   │
+│   └── images/
+
+Requirements:
+- Flask app must run perfectly on Replit
+- Use Flask render_template
+- Clean code structure
+- Premium professional animations
+- Beautiful UI spacing
+- No broken links
+- No placeholder design
+- Ready to deploy instantly
+
+Run command:
+python app.py
+
+Port:
+81
+
+Also:
+- Add premium loading animation
+- Add scroll progress bar
+- Add floating glowing effects
+- Add animated CTA buttons
+- Add glass navbar blur effect
+- Add premium section spacing
+- Add realistic Bengali content
+- Add modern card layouts
+- Add premium mobile UI
+- Add elegant hover interactions
+
+Final Output:
+A complete premium restaurant landing page that looks like a high-end modern food brand website.
