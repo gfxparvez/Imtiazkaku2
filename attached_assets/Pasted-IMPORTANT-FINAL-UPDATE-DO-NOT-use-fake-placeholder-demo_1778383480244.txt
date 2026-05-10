@@ -1,0 +1,166 @@
+IMPORTANT FINAL UPDATE:
+
+DO NOT use fake placeholder demo products visually.
+
+The website must look like a REAL LIVE RESTAURANT BRAND.
+
+====================================
+REALISTIC BRANDING
+====================================
+
+Website Brand Name:
+🍔 FoodCloud Premium
+
+Logo Style:
+- Modern food delivery logo
+- Orange + White
+- Premium minimal icon
+- Use real SVG/logo design
+- Professional restaurant branding
+
+Create:
+- Navbar logo
+- Admin logo
+- Favicon
+- Mobile logo version
+
+====================================
+REALISTIC PRODUCTS
+====================================
+
+Add preloaded realistic restaurant foods automatically inside database.json.
+
+These products are ONLY starter data for admin convenience.
+
+On frontend:
+DO NOT show them as “demo products”.
+
+They must appear like:
+REAL restaurant menu items.
+
+====================================
+AUTO PRELOADED PRODUCTS
+====================================
+
+Automatically add:
+
+🍔 Chicken Burger — ৳299
+🍕 Beef Pizza — ৳699
+🍗 Fried Chicken Bucket — ৳399
+🌯 Chicken Shawarma — ৳249
+🍛 Special Kacchi — ৳499
+🥪 Cheese Sandwich — ৳199
+🍖 Grill Chicken — ৳549
+🍜 Spicy Noodles — ৳289
+🥤 Cold Coffee — ৳149
+🍰 Chocolate Cake — ৳199
+
+Each Product Must Include:
+- Real Unsplash food image
+- Bengali title
+- Bengali description
+- Category
+- Price
+- Rating
+- Reviews count
+- Popular badge
+- Offer badge if needed
+- Wishlist support
+- Add to cart support
+
+====================================
+AUTO DATABASE SEED SYSTEM
+====================================
+
+When project first runs:
+
+IF database.json is empty:
+Automatically create:
+- Products
+- Categories
+- Coupons
+- Admin account
+- Theme settings
+- Website settings
+
+So admin DOES NOT need to manually add products initially.
+
+====================================
+DEFAULT CATEGORIES
+====================================
+
+- বার্গার
+- পিজ্জা
+- বিরিয়ানি
+- গ্রিল
+- ড্রিংকস
+- ডেজার্ট
+- ফাস্ট ফুড
+
+====================================
+AUTO COUPONS
+====================================
+
+Create:
+WELCOME50
+Discount: 50৳
+
+FOOD10
+Discount: 10%
+
+====================================
+REALISTIC REVIEWS
+====================================
+
+Add realistic Bengali customer reviews automatically.
+
+Example:
+"খাবারের টেস্ট অনেক ভালো ছিল 😍"
+
+"ডেলিভারি অনেক ফাস্ট ছিল ❤️"
+
+====================================
+REALISTIC UI EXPERIENCE
+====================================
+
+The website should feel:
+- Fully live
+- Real business
+- Premium restaurant brand
+- Production-ready
+
+NO:
+- Fake placeholders
+- Empty cards
+- Blank sections
+- Dummy layouts
+
+====================================
+ADMIN EXPERIENCE
+====================================
+
+Admin should instantly see:
+- Orders
+- Products
+- Revenue
+- Users
+- Notifications
+
+without manually setting up everything.
+
+====================================
+ADMIN ACCOUNT
+====================================
+
+Username:
+adminxd
+
+Password:
+passxd
+
+====================================
+FINAL EXPERIENCE
+====================================
+
+When opening website:
+It should feel like a real premium restaurant app already running online.
