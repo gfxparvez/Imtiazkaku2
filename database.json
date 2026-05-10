@@ -11,20 +11,219 @@
     "facebook": "https://facebook.com",
     "instagram": "https://instagram.com",
     "offer_code": "WELCOME50",
-    "offer_text": "প্রথম অর্ডারে ৫০৳ ছাড়!"
+    "offer_text": "প্রথম অর্ডারে ৫০৳ ছাড়!",
+    "active_theme": "flame-orange",
+    "bkash_merchant": "01712-345678",
+    "bkash_merchant_name": "FoodCloud Premium"
   },
+  "users": [
+    {
+      "id": "USR0001",
+      "name": "Demo User",
+      "phone": "01712000000",
+      "email": "demo@foodcloud.com",
+      "password": "demo123",
+      "created_at": "2026-05-01T10:00:00"
+    }
+  ],
+  "themes": [
+    {
+      "id": "flame-orange",
+      "name": "Flame Orange",
+      "name_bn": "ফ্লেম অরেঞ্জ",
+      "primary": "#ff6b00",
+      "primary_dark": "#ff3d00",
+      "bg": "#121212",
+      "bg_secondary": "#1a0800",
+      "card": "#1e1e1e",
+      "glow": "rgba(255,107,0,0.4)",
+      "gradient": "linear-gradient(135deg,#ff6b00,#ff3d00)",
+      "desc": "ক্লাসিক অরেঞ্জ থিম — আগুনের মতো উজ্জ্বল"
+    },
+    {
+      "id": "royal-purple",
+      "name": "Royal Purple",
+      "name_bn": "রয়্যাল পার্পেল",
+      "primary": "#8b5cf6",
+      "primary_dark": "#7c3aed",
+      "bg": "#0d0d12",
+      "bg_secondary": "#110d1a",
+      "card": "#1a1625",
+      "glow": "rgba(139,92,246,0.4)",
+      "gradient": "linear-gradient(135deg,#8b5cf6,#7c3aed)",
+      "desc": "রাজকীয় বেগুনি থিম — প্রিমিয়াম ও মার্জিত"
+    },
+    {
+      "id": "ocean-blue",
+      "name": "Ocean Blue",
+      "name_bn": "ওশান ব্লু",
+      "primary": "#0ea5e9",
+      "primary_dark": "#0284c7",
+      "bg": "#0a0f14",
+      "bg_secondary": "#0a1520",
+      "card": "#141e2a",
+      "glow": "rgba(14,165,233,0.4)",
+      "gradient": "linear-gradient(135deg,#0ea5e9,#0284c7)",
+      "desc": "গভীর সমুদ্রের নীল — শীতল ও প্রশান্তিময়"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Green",
+      "name_bn": "এমারেল্ড গ্রিন",
+      "primary": "#10b981",
+      "primary_dark": "#059669",
+      "bg": "#0a1210",
+      "bg_secondary": "#0a1810",
+      "card": "#142018",
+      "glow": "rgba(16,185,129,0.4)",
+      "gradient": "linear-gradient(135deg,#10b981,#059669)",
+      "desc": "প্রকৃতির সবুজ — তাজা ও প্রাণবন্ত"
+    },
+    {
+      "id": "rose-gold",
+      "name": "Rose Gold",
+      "name_bn": "রোজ গোল্ড",
+      "primary": "#f43f5e",
+      "primary_dark": "#e11d48",
+      "bg": "#120a0c",
+      "bg_secondary": "#1a0810",
+      "card": "#201218",
+      "glow": "rgba(244,63,94,0.4)",
+      "gradient": "linear-gradient(135deg,#f43f5e,#e11d48)",
+      "desc": "গোলাপি সোনা — রোমান্টিক ও আকর্ষণীয়"
+    },
+    {
+      "id": "golden-hour",
+      "name": "Golden Hour",
+      "name_bn": "গোল্ডেন আওয়ার",
+      "primary": "#f59e0b",
+      "primary_dark": "#d97706",
+      "bg": "#110e06",
+      "bg_secondary": "#1a1408",
+      "card": "#1e1808",
+      "glow": "rgba(245,158,11,0.4)",
+      "gradient": "linear-gradient(135deg,#f59e0b,#d97706)",
+      "desc": "সোনালী সূর্যাস্ত — উষ্ণ ও চকচকে"
+    },
+    {
+      "id": "neon-cyan",
+      "name": "Neon Cyan",
+      "name_bn": "নিয়ন সায়ান",
+      "primary": "#06b6d4",
+      "primary_dark": "#0891b2",
+      "bg": "#080d10",
+      "bg_secondary": "#081418",
+      "card": "#0e1c22",
+      "glow": "rgba(6,182,212,0.4)",
+      "gradient": "linear-gradient(135deg,#06b6d4,#0891b2)",
+      "desc": "নিয়ন সায়ান — ফিউচারিস্টিক ও ডায়নামিক"
+    },
+    {
+      "id": "crimson",
+      "name": "Crimson Red",
+      "name_bn": "ক্রিমসন রেড",
+      "primary": "#ef4444",
+      "primary_dark": "#dc2626",
+      "bg": "#120808",
+      "bg_secondary": "#1a0808",
+      "card": "#201010",
+      "glow": "rgba(239,68,68,0.4)",
+      "gradient": "linear-gradient(135deg,#ef4444,#dc2626)",
+      "desc": "টকটকে লাল — শক্তিশালী ও সাহসী"
+    },
+    {
+      "id": "violet-dream",
+      "name": "Violet Dream",
+      "name_bn": "ভায়োলেট ড্রিম",
+      "primary": "#a855f7",
+      "primary_dark": "#9333ea",
+      "bg": "#0d0912",
+      "bg_secondary": "#120e1a",
+      "card": "#1a1425",
+      "glow": "rgba(168,85,247,0.4)",
+      "gradient": "linear-gradient(135deg,#a855f7,#9333ea)",
+      "desc": "বেগুনি স্বপ্ন — যাদুকরী ও মনোমুগ্ধকর"
+    },
+    {
+      "id": "hot-pink",
+      "name": "Hot Pink",
+      "name_bn": "হট পিংক",
+      "primary": "#ec4899",
+      "primary_dark": "#db2777",
+      "bg": "#120810",
+      "bg_secondary": "#1a0818",
+      "card": "#200e1a",
+      "glow": "rgba(236,72,153,0.4)",
+      "gradient": "linear-gradient(135deg,#ec4899,#db2777)",
+      "desc": "উজ্জ্বল গোলাপি — প্রাণবন্ত ও আধুনিক"
+    },
+    {
+      "id": "lime-fresh",
+      "name": "Lime Fresh",
+      "name_bn": "লাইম ফ্রেশ",
+      "primary": "#84cc16",
+      "primary_dark": "#65a30d",
+      "bg": "#0a1008",
+      "bg_secondary": "#0e1808",
+      "card": "#141e0e",
+      "glow": "rgba(132,204,22,0.4)",
+      "gradient": "linear-gradient(135deg,#84cc16,#65a30d)",
+      "desc": "টাটকা লাইম — স্বাস্থ্যকর ও সতেজ"
+    },
+    {
+      "id": "electric-blue",
+      "name": "Electric Blue",
+      "name_bn": "ইলেকট্রিক ব্লু",
+      "primary": "#3b82f6",
+      "primary_dark": "#2563eb",
+      "bg": "#080a14",
+      "bg_secondary": "#0a0e20",
+      "card": "#10162a",
+      "glow": "rgba(59,130,246,0.4)",
+      "gradient": "linear-gradient(135deg,#3b82f6,#2563eb)",
+      "desc": "বৈদ্যুতিক নীল — প্রযুক্তি ও উদ্ভাবন"
+    }
+  ],
   "admin": {
     "username": "adminxd",
     "password": "passxd"
   },
   "categories": [
-    {"slug": "burger", "name": "বার্গার", "icon": "🍔"},
-    {"slug": "pizza", "name": "পিজ্জা", "icon": "🍕"},
-    {"slug": "biryani", "name": "বিরিয়ানি", "icon": "🍛"},
-    {"slug": "grill", "name": "গ্রিল", "icon": "🍖"},
-    {"slug": "drinks", "name": "ড্রিংকস", "icon": "🥤"},
-    {"slug": "dessert", "name": "ডেজার্ট", "icon": "🍰"},
-    {"slug": "fastfood", "name": "ফাস্ট ফুড", "icon": "🌯"}
+    {
+      "slug": "burger",
+      "name": "বার্গার",
+      "icon": "🍔"
+    },
+    {
+      "slug": "pizza",
+      "name": "পিজ্জা",
+      "icon": "🍕"
+    },
+    {
+      "slug": "biryani",
+      "name": "বিরিয়ানি",
+      "icon": "🍛"
+    },
+    {
+      "slug": "grill",
+      "name": "গ্রিল",
+      "icon": "🍖"
+    },
+    {
+      "slug": "drinks",
+      "name": "ড্রিংকস",
+      "icon": "🥤"
+    },
+    {
+      "slug": "dessert",
+      "name": "ডেজার্ট",
+      "icon": "🍰"
+    },
+    {
+      "slug": "fastfood",
+      "name": "ফাস্ট ফুড",
+      "icon": "🌯"
+    }
   ],
   "products": [
     {
@@ -223,7 +422,18 @@
   "orders": [
     {
       "id": "FC1001",
-      "items": [{"name": "চিকেন বার্গার", "qty": 2, "price": 299}, {"name": "কোল্ড কফি", "qty": 1, "price": 149}],
+      "items": [
+        {
+          "name": "চিকেন বার্গার",
+          "qty": 2,
+          "price": 299
+        },
+        {
+          "name": "কোল্ড কফি",
+          "qty": 1,
+          "price": 149
+        }
+      ],
       "total": 747,
       "name": "রাহেলা বেগম",
       "phone": "01712345678",
@@ -234,7 +444,18 @@
     },
     {
       "id": "FC1002",
-      "items": [{"name": "স্পেশাল কাচ্চি", "qty": 1, "price": 499}, {"name": "চকলেট কেক", "qty": 2, "price": 199}],
+      "items": [
+        {
+          "name": "স্পেশাল কাচ্চি",
+          "qty": 1,
+          "price": 499
+        },
+        {
+          "name": "চকলেট কেক",
+          "qty": 2,
+          "price": 199
+        }
+      ],
       "total": 897,
       "name": "কামরুল হাসান",
       "phone": "01812987654",
@@ -245,7 +466,18 @@
     },
     {
       "id": "FC1003",
-      "items": [{"name": "বিফ পিজ্জা", "qty": 1, "price": 699}, {"name": "কোল্ড কফি", "qty": 2, "price": 149}],
+      "items": [
+        {
+          "name": "বিফ পিজ্জা",
+          "qty": 1,
+          "price": 699
+        },
+        {
+          "name": "কোল্ড কফি",
+          "qty": 2,
+          "price": 149
+        }
+      ],
       "total": 997,
       "name": "নাফিসা আক্তার",
       "phone": "01912345678",
@@ -256,7 +488,13 @@
     },
     {
       "id": "FC1004",
-      "items": [{"name": "গ্রিল চিকেন", "qty": 1, "price": 549}],
+      "items": [
+        {
+          "name": "গ্রিল চিকেন",
+          "qty": 1,
+          "price": 549
+        }
+      ],
       "total": 549,
       "name": "তানভীর আহমেদ",
       "phone": "01612345678",
@@ -267,7 +505,13 @@
     },
     {
       "id": "FC1005",
-      "items": [{"name": "ফ্রায়েড চিকেন বাকেট", "qty": 2, "price": 399}],
+      "items": [
+        {
+          "name": "ফ্রায়েড চিকেন বাকেট",
+          "qty": 2,
+          "price": 399
+        }
+      ],
       "total": 798,
       "name": "মাহমুদুল হক",
       "phone": "01512345678",
@@ -275,6 +519,42 @@
       "coupon": "",
       "status": "pending",
       "created_at": "2026-05-10 14:00:00"
+    },
+    {
+      "id": "FC1006",
+      "items": [
+        {
+          "name": "বিফ পিজ্জা",
+          "qty": 1,
+          "price": 699
+        }
+      ],
+      "total": 699,
+      "name": "gfxleader",
+      "phone": "8801892586073",
+      "address": "Zhhsjsks",
+      "coupon": "",
+      "discount": 0,
+      "status": "pending",
+      "created_at": "2026-05-10 03:42:32"
+    },
+    {
+      "id": "FC1007",
+      "items": [
+        {
+          "name": "চিকেন বার্গার",
+          "qty": 1,
+          "price": 299
+        }
+      ],
+      "total": 299,
+      "name": "Gfxleader",
+      "phone": "01892586073",
+      "address": "Dhaka",
+      "coupon": "",
+      "discount": 0,
+      "status": "pending",
+      "created_at": "2026-05-10 04:06:42"
     }
   ]
 }

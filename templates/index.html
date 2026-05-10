@@ -3,609 +3,523 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FoodCloud Premium — প্রিমিয়াম ফুড ডেলিভারি। দ্রুত, তাজা এবং সুস্বাদু খাবার আপনার দরজায়।" />
   <title>FoodCloud Premium | প্রিমিয়াম ফুড ডেলিভারি</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { bengali: ['Hind Siliguri', 'sans-serif'] },
-          colors: {
-            primary: '#ff6b00',
-            'primary-dark': '#ff3d00',
-            dark: '#121212',
-            'dark-card': '#1e1e1e',
-          }
-        }
-      }
+  <style id="theme-vars">
+    :root {
+      --primary: {{ theme.primary }};
+      --primary-dark: {{ theme.primary_dark }};
+      --glow: {{ theme.glow }};
+      --primary-light: {{ theme.primary }}18;
     }
+    .hero-section { background: linear-gradient(135deg, {{ theme.primary }} 0%, {{ theme.primary_dark }} 100%) !important; }
+    .add-cart-btn, .checkout-btn, .nav-login-btn, .hero-btn-primary { background: linear-gradient(135deg, {{ theme.primary }}, {{ theme.primary_dark }}) !important; }
+    .tab-btn.active, .tab-btn:hover { background: {{ theme.primary }} !important; }
+  </style>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { bengali: ['Hind Siliguri','sans-serif'] }, colors: { primary: '{{ theme.primary }}' } } } }
+    window.USER = {{ user|tojson if user else 'null' }};
+    window.BKASH = "{{ settings.get('bkash_merchant','01712-345678') }}";
+    window.BKASH_NAME = "{{ settings.get('bkash_merchant_name','FoodCloud Premium') }}";
   </script>
 </head>
-<body class="font-bengali bg-dark text-white overflow-x-hidden">
+<body class="font-bengali bg-gray-50 text-gray-900 overflow-x-hidden">
 
-  <!-- Loading Screen -->
-  <div id="loader" class="loader-overlay">
-    <div class="loader-content">
-      <div class="loader-logo-wrap">
-        <div class="loader-cloud-icon">
-          <svg viewBox="0 0 24 24" fill="white" width="42" height="42"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-        </div>
-      </div>
-      <div class="loader-text">FoodCloud Premium</div>
-      <div class="loader-sub">প্রিমিয়াম ফুড ডেলিভারি</div>
-      <div class="loader-bar"><div class="loader-fill"></div></div>
+{% if is_preview %}
+<div style="position:fixed;top:0;left:0;right:0;z-index:99999;background:{{ theme.gradient }};color:#fff;text-align:center;padding:10px 1rem;font-size:0.87rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:1rem;">
+  <span>👁️ থিম প্রিভিউ: <strong>{{ theme.name_bn }}</strong></span>
+  <a href="/admin#themes" style="color:#fff;text-decoration:underline;">← অ্যাডমিনে ফিরুন</a>
+</div>
+<div style="height:40px;"></div>
+{% endif %}
+
+<!-- LOADER -->
+<div id="loader" class="loader-overlay">
+  <div class="loader-content">
+    <div class="loader-cloud-icon">
+      <svg viewBox="0 0 24 24" fill="white" width="38" height="38"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
     </div>
+    <div class="loader-text">FoodCloud Premium</div>
+    <div class="loader-sub">প্রিমিয়াম ফুড ডেলিভারি</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
   </div>
+</div>
 
-  <!-- Scroll Progress Bar -->
-  <div id="scrollProgress" class="scroll-progress"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="whatsapp-pulse"></span>
-  </a>
-
-  <!-- Cart Panel -->
-  <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
-  <div id="cartPanel" class="cart-panel">
-    <div class="cart-header">
-      <h3 class="cart-title"><i class="fas fa-shopping-cart mr-2"></i>আমার কার্ট</h3>
-      <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="/" class="logo-wrap">
+      <div class="logo-cloud-icon">
+        <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">FoodCloud Premium</div>
+        <div class="logo-tagline">প্রিমিয়াম ডেলিভারি</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#menu" class="nav-link">মেনু</a>
+      <a href="#offer" class="nav-link">অফার</a>
+      <a href="#why-us" class="nav-link">কেন আমরা</a>
+      <a href="/track" class="nav-link">ট্র্যাক</a>
+      <a href="#contact" class="nav-link">যোগাযোগ</a>
     </div>
-    <div id="cartItems" class="cart-items-list"></div>
-    <div id="cartEmpty" class="cart-empty">
-      <i class="fas fa-shopping-basket"></i>
-      <p>কার্ট খালি আছে</p>
-      <span>মেনু থেকে আইটেম যোগ করুন</span>
-    </div>
-    <div id="cartFooter" class="cart-footer hidden">
-      <div class="cart-subtotal">
-        <span>সাবটোটাল</span><span id="subtotalAmt">৳০</span>
-      </div>
-      <div class="coupon-row">
-        <input type="text" id="couponInput" placeholder="কুপন কোড" class="coupon-inp" />
-        <button onclick="applyCoupon()" class="coupon-btn">প্রয়োগ</button>
-      </div>
-      <div id="discountRow" class="cart-discount hidden">
-        <span id="discountMsg">ছাড়</span><span id="discountAmt" class="text-green-400">-৳০</span>
-      </div>
-      <div class="cart-total-row">
-        <span>মোট</span><span id="totalAmt" class="cart-total-num">৳০</span>
-      </div>
-      <button onclick="showOrderModal()" class="checkout-btn">
-        <i class="fas fa-motorcycle mr-2"></i>অর্ডার করুন
+    <div class="flex items-center gap-3">
+      <button class="nav-cart-btn" id="cartBtn" onclick="openCart()" title="কার্ট">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-nav-badge hidden" id="cartBadge">0</span>
+      </button>
+      {% if user %}
+      <a href="/dashboard" class="nav-user-btn hidden md:flex">
+        <i class="fas fa-user-circle"></i> {{ user.name.split()[0] }}
+      </a>
+      {% else %}
+      <a href="/login" class="nav-login-btn hidden md:inline-flex">
+        <i class="fas fa-sign-in-alt"></i> লগইন
+      </a>
+      {% endif %}
+      <button class="hamburger-btn md:hidden" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </div>
+  <div class="mobile-menu hidden" id="mobileMenu">
+    <div class="max-w-7xl mx-auto px-4 py-2">
+      <a href="#menu" class="mobile-nav-link" onclick="closeMobile()">🍽️ মেনু</a>
+      <a href="#offer" class="mobile-nav-link" onclick="closeMobile()">🏷️ অফার</a>
+      <a href="#why-us" class="mobile-nav-link" onclick="closeMobile()">✨ কেন আমরা</a>
+      <a href="/track" class="mobile-nav-link">📦 অর্ডার ট্র্যাক</a>
+      {% if user %}
+      <a href="/dashboard" class="mobile-nav-link">👤 আমার ড্যাশবোর্ড</a>
+      <a href="/logout" class="mobile-nav-link">🚪 লগআউট</a>
+      {% else %}
+      <a href="/login" class="mobile-nav-link">🔑 লগইন</a>
+      <a href="/register" class="mobile-nav-link">📝 নিবন্ধন</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
 
-  <!-- Order Modal -->
-  <div id="orderModal" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>অর্ডার নিশ্চিত করুন</h3>
-        <button onclick="closeOrderModal()" class="modal-close"><i class="fas fa-times"></i></button>
+<!-- HERO -->
+<section class="hero-section" id="home">
+  <div class="hero-pattern"></div>
+  <div class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="hero-content">
+        <span class="hero-badge">🚀 দ্রুততম ডেলিভারি সার্ভিস</span>
+        <h1 class="hero-title">তাজা ও সুস্বাদু খাবার <br/>আপনার দরজায় পৌঁছে দিই</h1>
+        <p class="hero-subtitle">সেরা মানের খাবার, দ্রুত ডেলিভারি এবং সাশ্রয়ী মূল্যে। আজই অর্ডার করুন এবং প্রথম অর্ডারে বিশেষ ছাড় পান!</p>
+        <div class="hero-actions">
+          <a href="#menu" class="hero-btn-primary"><i class="fas fa-utensils mr-2"></i>মেনু দেখুন</a>
+          <a href="/track" class="hero-btn-secondary"><i class="fas fa-map-marker-alt mr-2"></i>অর্ডার ট্র্যাক</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-num">৫০০+</span><span class="stat-label">খুশি গ্রাহক</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-num">৩০ মিনিট</span><span class="stat-label">গড় ডেলিভারি</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><span class="stat-num">৪.৯ ★</span><span class="stat-label">রেটিং</span></div>
+        </div>
       </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label>আপনার নাম *</label>
-          <input type="text" id="orderName" placeholder="পূর্ণ নাম লিখুন" />
+      <div class="hero-img-wrap hidden md:block">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Premium Food" />
+        <div class="floating-card float-card-1">🔥 আজকের স্পেশাল</div>
+        <div class="floating-card float-card-2">⚡ ৩০ মিনিট ডেলিভারি</div>
+        <div class="floating-card float-card-3">🎁 WELCOME50 কুপন</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="py-16 bg-white" id="menu">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="section-header reveal">
+      <span class="section-tag">আমাদের মেনু</span>
+      <h2 class="section-title">সেরা খাবারের সংগ্রহ</h2>
+      <p class="section-sub">তাজা উপকরণে তৈরি {{ products|length }}+ আইটেম থেকে বেছে নিন</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">সব আইটেম</button>
+      {% for cat in categories %}
+      <button class="tab-btn" onclick="filterCategory('{{ cat.slug }}', this)">{{ cat.icon }} {{ cat.name }}</button>
+      {% endfor %}
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="productsGrid">
+      {% for product in products %}
+      {% if product.available %}
+      <div class="food-card reveal" data-cat="{{ product.cat }}">
+        <div class="food-img-wrap">
+          <img class="food-img" src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" />
+          {% if product.badge %}
+          <span class="food-badge {{ product.badge }}">
+            {% if product.badge=='popular' %}🔥 জনপ্রিয়
+            {% elif product.badge=='new' %}✨ নতুন
+            {% elif product.badge=='spicy' %}🌶️ ঝাল
+            {% elif product.badge=='offer' %}🏷️ অফার
+            {% endif %}
+          </span>
+          {% endif %}
+          <div class="food-overlay"><i class="fas fa-shopping-bag" style="color:white;"></i></div>
         </div>
-        <div class="form-group">
-          <label>ফোন নম্বর *</label>
-          <input type="tel" id="orderPhone" placeholder="+880 XXXX-XXXXXX" />
-        </div>
-        <div class="form-group">
-          <label>ডেলিভারি ঠিকানা *</label>
-          <textarea id="orderAddress" placeholder="বিস্তারিত ঠিকানা লিখুন..." rows="3"></textarea>
-        </div>
-        <div class="order-summary">
-          <div class="order-summary-title">অর্ডার সারসংক্ষেপ</div>
-          <div id="orderSummaryItems"></div>
-          <div class="order-summary-total">
-            <span>মোট পরিশোধ</span>
-            <span id="orderTotal" class="text-primary font-bold"></span>
+        <div class="food-body">
+          <div class="food-top">
+            <div class="food-name">{{ product.name }}</div>
+            <div>
+              <div class="food-rating">{% for i in range(product.rating|int) %}★{% endfor %}</div>
+              <div class="review-count">({{ product.reviews }})</div>
+            </div>
+          </div>
+          <div class="food-desc">{{ product.desc }}</div>
+          <div class="food-footer">
+            <div class="food-price">৳{{ product.price }}</div>
+            <button class="add-cart-btn"
+              data-id="{{ product.id }}"
+              data-name="{{ product.name }}"
+              data-price="{{ product.price }}"
+              data-image="{{ product.image }}"
+              onclick="addToCartBtn(this)">
+              <i class="fas fa-plus mr-1"></i>কার্টে যোগ
+            </button>
           </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <button onclick="closeOrderModal()" class="modal-cancel-btn">বাতিল</button>
-        <button onclick="placeOrder()" id="placeOrderBtn" class="modal-confirm-btn">
-          <i class="fas fa-check mr-1"></i>অর্ডার নিশ্চিত করুন
-        </button>
-      </div>
+      {% endif %}
+      {% endfor %}
     </div>
   </div>
+</section>
 
-  <!-- Order Success Modal -->
-  <div id="successModal" class="modal-overlay hidden">
-    <div class="modal-card" style="text-align:center;padding:2.5rem 2rem;">
-      <div class="success-icon"><i class="fas fa-check-circle"></i></div>
-      <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;">অর্ডার সম্পন্ন! 🎉</h3>
-      <p style="color:rgba(255,255,255,0.5);margin-bottom:1rem;">আপনার অর্ডার গ্রহণ করা হয়েছে।</p>
-      <div id="successOrderId" style="background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);color:#ff6b00;padding:10px 20px;border-radius:12px;font-family:monospace;font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;display:inline-block;"></div>
-      <p style="font-size:0.88rem;color:rgba(255,255,255,0.4);margin-bottom:1.5rem;">মাত্র ৩০ মিনিটের মধ্যে ডেলিভারি পাবেন।</p>
-      <button onclick="closeSuccessModal()" class="modal-confirm-btn" style="width:100%;">ঠিক আছে</button>
-    </div>
-  </div>
-
-  <!-- ===== NAVBAR ===== -->
-  <nav id="navbar" class="navbar fixed top-0 left-0 w-full z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Logo -->
-        <a href="#hero" class="logo-wrap flex items-center gap-3">
-          <div class="logo-cloud-icon">
-            <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+<!-- OFFER SECTION -->
+<section class="offer-section py-16" id="offer">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="offer-inner">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="offer-tag">🎉 বিশেষ অফার</span>
+          <h2 class="offer-title">আজই অর্ডার করুন, বিশেষ ছাড় পান!</h2>
+          <p class="offer-desc">প্রথমবার অর্ডার করলে ৳৫০ ছাড় এবং যেকোনো অর্ডারে ১০% ছাড় পাওয়ার সুযোগ।</p>
+          <div class="coupon-chips">
+            {% for coupon in coupons %}
+            <div class="coupon-chip">
+              <span class="coupon-chip-code">{{ coupon.code }}</span>
+              <span class="coupon-chip-val">— {% if coupon.type=='flat' %}৳{{ coupon.value }}{% else %}{{ coupon.value }}%{% endif %} ছাড়</span>
+            </div>
+            {% endfor %}
           </div>
           <div>
-            <div class="logo-name">FoodCloud Premium</div>
-            <div class="logo-tagline">প্রিমিয়াম ফুড ডেলিভারি</div>
+            <div class="countdown-title mb-2" style="color:rgba(255,255,255,0.7);font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;">অফার শেষ হতে বাকি</div>
+            <div class="countdown mb-4">
+              <div class="count-item"><span id="cdH">00</span><small>ঘণ্টা</small></div>
+              <span class="count-sep">:</span>
+              <div class="count-item"><span id="cdM">00</span><small>মিনিট</small></div>
+              <span class="count-sep">:</span>
+              <div class="count-item"><span id="cdS">00</span><small>সেকেন্ড</small></div>
+            </div>
           </div>
-        </a>
-        <!-- Desktop Menu -->
-        <ul class="hidden md:flex items-center gap-8">
-          <li><a href="#hero" class="nav-link">হোম</a></li>
-          <li><a href="#menu" class="nav-link">মেনু</a></li>
-          <li><a href="#offer" class="nav-link">অফার</a></li>
-          <li><a href="#why-us" class="nav-link">কেন আমরা</a></li>
-          <li><a href="#reviews" class="nav-link">রিভিউ</a></li>
-          <li><a href="#contact" class="nav-link">যোগাযোগ</a></li>
-          <li>
-            <button onclick="openCart()" class="nav-cart-btn">
-              <i class="fas fa-shopping-cart"></i>
-              <span id="cartBadgeNav" class="cart-nav-badge hidden">0</span>
-            </button>
-          </li>
-          <li><a href="#menu" class="nav-cta-btn">এখনই অর্ডার করুন</a></li>
-        </ul>
-        <!-- Hamburger + Cart -->
-        <div class="flex items-center gap-3 md:hidden">
-          <button onclick="openCart()" class="nav-cart-btn" style="position:relative;">
-            <i class="fas fa-shopping-cart"></i>
-            <span id="cartBadgeNavMob" class="cart-nav-badge hidden">0</span>
-          </button>
-          <button id="menuBtn" class="hamburger-btn" aria-label="মেনু খুলুন">
-            <span></span><span></span><span></span>
-          </button>
+          <a href="#menu" class="offer-btn"><i class="fas fa-bolt mr-2"></i>এখনই অর্ডার করুন</a>
+        </div>
+        <div class="offer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Special Offer" class="offer-img" />
         </div>
       </div>
     </div>
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu hidden md:hidden">
-      <ul class="flex flex-col gap-1 px-4 pb-4">
-        <li><a href="#hero" class="mobile-nav-link">হোম</a></li>
-        <li><a href="#menu" class="mobile-nav-link">মেনু</a></li>
-        <li><a href="#offer" class="mobile-nav-link">অফার</a></li>
-        <li><a href="#why-us" class="mobile-nav-link">কেন আমরা</a></li>
-        <li><a href="#reviews" class="mobile-nav-link">রিভিউ</a></li>
-        <li><a href="#contact" class="mobile-nav-link">যোগাযোগ</a></li>
-        <li class="mt-2"><a href="#menu" class="nav-cta-btn block text-center">এখনই অর্ডার করুন</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ===== HERO SECTION ===== -->
-  <section id="hero" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
-    <div class="hero-bg-overlay"></div>
-    <div class="hero-particles" id="particles"></div>
-    <!-- Floating Food Cards -->
-    <div class="floating-card float-card-1">🍔 চিকেন বার্গার</div>
-    <div class="floating-card float-card-2">🍕 বিফ পিজ্জা</div>
-    <div class="floating-card float-card-3">🍖 গ্রিল চিকেন</div>
-    <div class="floating-card float-card-4">🍛 স্পেশাল কাচ্চি</div>
-    <!-- Hero Content -->
-    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal">
-      <div class="hero-badge">⭐ বাংলাদেশের #১ প্রিমিয়াম ফুড ডেলিভারি</div>
-      <h1 class="hero-title">
-        সেরা স্বাদের<br />
-        <span class="hero-highlight">প্রিমিয়াম খাবার</span><br />
-        আপনার দরজায়
-      </h1>
-      <p class="hero-subtitle">
-        তাজা উপকরণ, পারফেক্ট রেসিপি এবং প্রিমিয়াম মানের খাবার<br class="hidden sm:block" />
-        মাত্র ৩০ মিনিটের মধ্যে আপনার দরজায় পৌঁছে দিই।
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-        <a href="#menu" class="hero-btn-primary">
-          <i class="fas fa-shopping-cart mr-2"></i>এখনই অর্ডার করুন
-        </a>
-        <a href="#menu" class="hero-btn-secondary">
-          <i class="fas fa-utensils mr-2"></i>মেনু দেখুন
-        </a>
-      </div>
-      <!-- Stats -->
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-num">৫+</span>
-          <span class="stat-label">বছরের অভিজ্ঞতা</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-num">৫০K+</span>
-          <span class="stat-label">সন্তুষ্ট গ্রাহক</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-num">{{ products|length }}+</span>
-          <span class="stat-label">মেনু আইটেম</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-num">৪.৯⭐</span>
-          <span class="stat-label">রেটিং</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <div class="scroll-arrow"></div>
-    </div>
-  </section>
-
-  <!-- ===== POPULAR FOOD SECTION ===== -->
-  <section id="menu" class="py-24 px-4 bg-dark">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">আমাদের মেনু</span>
-        <h2 class="section-title">জনপ্রিয় খাবার সমূহ</h2>
-        <p class="section-sub">আমাদের শেফদের বিশেষ রেসিপিতে তৈরি সেরা খাবার উপভোগ করুন</p>
-      </div>
-      <!-- Category Tabs -->
-      <div class="menu-tabs reveal">
-        <button class="tab-btn active" data-cat="all">সব</button>
-        {% for cat in categories %}
-        <button class="tab-btn" data-cat="{{ cat.slug }}">{{ cat.icon }} {{ cat.name }}</button>
-        {% endfor %}
-      </div>
-      <!-- Food Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="foodGrid">
-        {% for p in products %}
-        <div class="food-card reveal" data-cat="{{ p.cat }}">
-          <div class="food-img-wrap">
-            <img src="{{ p.image }}" alt="{{ p.name }}" class="food-img" loading="lazy" />
-            {% if p.badge %}
-            <div class="food-badge {{ p.badge }}">
-              {% if p.badge == 'popular' %}🔥 সেরা বিক্রি
-              {% elif p.badge == 'new' %}✨ নতুন
-              {% elif p.badge == 'spicy' %}🌶 ঝাল
-              {% elif p.badge == 'offer' %}🏷 অফার
-              {% endif %}
-            </div>
-            {% endif %}
-            <div class="food-overlay"><i class="fas fa-eye"></i></div>
-          </div>
-          <div class="food-body">
-            <div class="food-top">
-              <h3 class="food-name">{{ p.name }}</h3>
-              <div class="food-rating">⭐ {{ p.rating }} <span class="review-count">({{ p.reviews }})</span></div>
-            </div>
-            <p class="food-desc">{{ p.desc }}</p>
-            <div class="food-footer">
-              <span class="food-price">৳ {{ p.price }}</span>
-              <button class="add-cart-btn"
-                data-id="{{ p.id }}"
-                data-name="{{ p.name }}"
-                data-price="{{ p.price }}"
-                data-image="{{ p.image }}"
-                onclick="addToCart(this)">
-                <i class="fas fa-plus mr-1"></i>কার্টে যোগ করুন
-              </button>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== OFFER BANNER ===== -->
-  <section id="offer" class="offer-section py-24 px-4">
-    <div class="max-w-5xl mx-auto">
-      <div class="offer-card reveal">
-        <div class="offer-glow"></div>
-        <div class="flex flex-col lg:flex-row items-center gap-10 relative z-10">
-          <div class="offer-left flex-1 text-center lg:text-left">
-            <div class="offer-tag">🔥 বিশেষ অফার</div>
-            <h2 class="offer-title">প্রথম অর্ডারে<br /><span class="offer-discount">৫০৳ ছাড়!</span></h2>
-            <p class="offer-desc">
-              আজই FoodCloud Premium থেকে অর্ডার করুন এবং প্রথম অর্ডারে ৫০৳ ছাড় পান।<br />
-              কোড ব্যবহার করুন: <strong class="offer-code">{{ settings.offer_code }}</strong>
-            </p>
-            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-              {% for coupon in coupons %}
-              <div class="coupon-chip">
-                <span class="coupon-chip-code">{{ coupon.code }}</span>
-                <span class="coupon-chip-val">
-                  {% if coupon.type == 'flat' %}৳{{ coupon.value }} ছাড়{% else %}{{ coupon.value }}% ছাড়{% endif %}
-                </span>
-              </div>
-              {% endfor %}
-            </div>
-            <a href="#menu" class="offer-btn">এখনই সুবিধা নিন <i class="fas fa-arrow-right ml-2"></i></a>
-          </div>
-          <div class="offer-right text-center">
-            <div class="countdown-title">অফার শেষ হবে</div>
-            <div class="countdown" id="countdown">
-              <div class="count-item"><span id="hours">০০</span><small>ঘণ্টা</small></div>
-              <div class="count-sep">:</div>
-              <div class="count-item"><span id="minutes">০০</span><small>মিনিট</small></div>
-              <div class="count-sep">:</div>
-              <div class="count-item"><span id="seconds">০০</span><small>সেকেন্ড</small></div>
-            </div>
-            <div class="offer-img-wrap">
-              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop&q=80" alt="অফার খাবার" class="offer-img" loading="lazy" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== WHY CHOOSE US ===== -->
-  <section id="why-us" class="py-24 px-4 bg-dark">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">কেন আমরা</span>
-        <h2 class="section-title">কেন FoodCloud বেছে নেবেন?</h2>
-        <p class="section-sub">আমরা শুধু খাবার পরিবেশন করি না, একটি অসাধারণ অভিজ্ঞতা দিই</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="why-card reveal">
-          <div class="why-icon-wrap"><i class="fas fa-bolt why-icon"></i></div>
-          <h3 class="why-title">দ্রুত ডেলিভারি</h3>
-          <p class="why-desc">মাত্র ৩০ মিনিটের মধ্যে আপনার দরজায় গরম খাবার পৌঁছে দিই।</p>
-          <div class="why-stat">৩০ মিনিট</div>
-        </div>
-        <div class="why-card reveal">
-          <div class="why-icon-wrap"><i class="fas fa-leaf why-icon"></i></div>
-          <h3 class="why-title">তাজা উপকরণ</h3>
-          <p class="why-desc">প্রতিদিন সকালে তাজা বাজার থেকে সংগ্রহ করা উপকরণ দিয়ে রান্না।</p>
-          <div class="why-stat">১০০% তাজা</div>
-        </div>
-        <div class="why-card reveal">
-          <div class="why-icon-wrap"><i class="fas fa-award why-icon"></i></div>
-          <h3 class="why-title">প্রিমিয়াম মান</h3>
-          <p class="why-desc">আমাদের প্রশিক্ষিত শেফরা সর্বোচ্চ মানের খাবার তৈরি করেন।</p>
-          <div class="why-stat">প্রিমিয়াম মান</div>
-        </div>
-        <div class="why-card reveal">
-          <div class="why-icon-wrap"><i class="fas fa-headset why-icon"></i></div>
-          <h3 class="why-title">২৪/৭ সেবা</h3>
-          <p class="why-desc">দিনরাত যেকোনো সময় অর্ডার করুন। আমরা সবসময় প্রস্তুত।</p>
-          <div class="why-stat">সার্বক্ষণিক</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== REVIEWS SLIDER ===== -->
-  <section id="reviews" class="py-24 px-4 reviews-section">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">গ্রাহক রিভিউ</span>
-        <h2 class="section-title">আমাদের গ্রাহকরা কি বলেন</h2>
-        <p class="section-sub">হাজার হাজার সন্তুষ্ট গ্রাহক আমাদের সেরা পুরস্কার</p>
-      </div>
-      <div class="reviews-slider-wrap reveal">
-        <div class="reviews-track" id="reviewsTrack">
-          {% for r in reviews %}
-          <div class="review-card">
-            <div class="review-stars">{% for i in range(r.rating) %}★{% endfor %}</div>
-            <p class="review-text">"{{ r.text }}"</p>
-            <div class="review-author">
-              <div class="review-avatar">{{ r.avatar }}</div>
-              <div>
-                <div class="review-name">{{ r.name }}</div>
-                <div class="review-loc"><i class="fas fa-map-marker-alt" style="color:#ff6b00;margin-right:4px;font-size:0.7rem;"></i>{{ r.location }}</div>
-              </div>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-        <div class="slider-controls">
-          <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-          <div class="slider-dots" id="sliderDots"></div>
-          <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== GALLERY SECTION ===== -->
-  <section id="gallery" class="py-24 px-4 bg-dark">
-    <div class="max-w-7xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">গ্যালারি</span>
-        <h2 class="section-title">আমাদের খাবারের ছবি</h2>
-        <p class="section-sub">চোখ জুড়ানো উপস্থাপনায় স্বাদের জগতে স্বাগতম</p>
-      </div>
-      <div class="gallery-grid reveal">
-        <div class="gallery-item gallery-large">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=80" alt="চিকেন বার্গার" loading="lazy" />
-          <div class="gallery-overlay"><span>চিকেন বার্গার</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1563379091339-03246963d958?w=400&auto=format&fit=crop&q=80" alt="কাচ্চি বিরিয়ানি" loading="lazy" />
-          <div class="gallery-overlay"><span>স্পেশাল কাচ্চি</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80" alt="চকলেট কেক" loading="lazy" />
-          <div class="gallery-overlay"><span>চকলেট কেক</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format&fit=crop&q=80" alt="কোল্ড কফি" loading="lazy" />
-          <div class="gallery-overlay"><span>কোল্ড কফি</span></div>
-        </div>
-        <div class="gallery-item gallery-tall">
-          <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&auto=format&fit=crop&q=80" alt="গ্রিল চিকেন" loading="lazy" />
-          <div class="gallery-overlay"><span>গ্রিল চিকেন</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&auto=format&fit=crop&q=80" alt="বিফ পিজ্জা" loading="lazy" />
-          <div class="gallery-overlay"><span>বিফ পিজ্জা</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ORDER PROCESS ===== -->
-  <section id="order-process" class="py-24 px-4 order-section">
-    <div class="max-w-5xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">অর্ডার প্রক্রিয়া</span>
-        <h2 class="section-title">মাত্র ৩টি ধাপে অর্ডার করুন</h2>
-        <p class="section-sub">সহজ এবং ঝামেলামুক্ত অর্ডার প্রক্রিয়া</p>
-      </div>
-      <div class="process-steps reveal">
-        <div class="process-step">
-          <div class="step-num">০১</div>
-          <div class="step-icon-wrap"><i class="fas fa-search step-icon"></i></div>
-          <h3 class="step-title">মেনু বেছে নিন</h3>
-          <p class="step-desc">আমাদের মেনু থেকে পছন্দের খাবার বেছে কার্টে যোগ করুন।</p>
-        </div>
-        <div class="process-connector"></div>
-        <div class="process-step">
-          <div class="step-num">০২</div>
-          <div class="step-icon-wrap"><i class="fas fa-map-marker-alt step-icon"></i></div>
-          <h3 class="step-title">ঠিকানা দিন</h3>
-          <p class="step-desc">আপনার ডেলিভারি ঠিকানা এবং তথ্য দিয়ে অর্ডার কনফার্ম করুন।</p>
-        </div>
-        <div class="process-connector"></div>
-        <div class="process-step">
-          <div class="step-num">০৩</div>
-          <div class="step-icon-wrap"><i class="fas fa-motorcycle step-icon"></i></div>
-          <h3 class="step-title">ডেলিভারি পান</h3>
-          <p class="step-desc">মাত্র ৩০ মিনিটের মধ্যে গরম খাবার আপনার দরজায়।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT SECTION ===== -->
-  <section id="contact" class="py-24 px-4 contact-section">
-    <div class="max-w-5xl mx-auto">
-      <div class="section-header reveal">
-        <span class="section-tag">যোগাযোগ করুন</span>
-        <h2 class="section-title">আমাদের সাথে যোগাযোগ করুন</h2>
-        <p class="section-sub">যেকোনো প্রশ্ন বা অর্ডারের জন্য সরাসরি যোগাযোগ করুন</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="contact-info reveal">
-          <div class="contact-item">
-            <div class="contact-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
-            <div>
-              <h4 class="contact-label">ঠিকানা</h4>
-              <p class="contact-val">{{ settings.address }}</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon-wrap"><i class="fas fa-phone-alt"></i></div>
-            <div>
-              <h4 class="contact-label">ফোন নম্বর</h4>
-              <p class="contact-val">{{ settings.phone }}<br />{{ settings.phone2 }}</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon-wrap"><i class="fas fa-clock"></i></div>
-            <div>
-              <h4 class="contact-label">খোলার সময়</h4>
-              <p class="contact-val">{{ settings.hours }}<br />সপ্তাহের ৭ দিন</p>
-            </div>
-          </div>
-          <div class="social-buttons">
-            <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" class="social-btn whatsapp-btn">
-              <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
-            <a href="{{ settings.facebook }}" target="_blank" class="social-btn facebook-btn">
-              <i class="fab fa-facebook-f"></i> Facebook
-            </a>
-            <a href="tel:{{ settings.phone }}" class="social-btn phone-btn">
-              <i class="fas fa-phone-alt"></i> কল করুন
-            </a>
-          </div>
-        </div>
-        <div class="contact-form-wrap reveal">
-          <form class="contact-form" onsubmit="submitForm(event)">
-            <h3 class="form-title">বার্তা পাঠান</h3>
-            <div class="form-group">
-              <label>আপনার নাম</label>
-              <input type="text" placeholder="আপনার পুরো নাম" required />
-            </div>
-            <div class="form-group">
-              <label>ফোন নম্বর</label>
-              <input type="tel" placeholder="+৮৮০ XXXX-XXXXXX" required />
-            </div>
-            <div class="form-group">
-              <label>বার্তা</label>
-              <textarea placeholder="আপনার বার্তা লিখুন..." rows="4" required></textarea>
-            </div>
-            <button type="submit" class="form-submit-btn">
-              <i class="fas fa-paper-plane mr-2"></i>বার্তা পাঠান
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="footer-top grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div>
-          <div class="footer-logo">
-            <span class="footer-logo-icon">
-              <svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-            </span>
-            FoodCloud Premium
-          </div>
-          <p class="footer-desc">বাংলাদেশের প্রিমিয়াম অনলাইন ফুড ডেলিভারি সার্ভিস। তাজা, সুস্বাদু খাবার আপনার দরজায়।</p>
-          <div class="footer-social">
-            <a href="{{ settings.facebook }}" class="f-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="{{ settings.instagram }}" class="f-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://youtube.com" class="f-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://wa.me/{{ settings.whatsapp }}" class="f-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          </div>
-        </div>
-        <div>
-          <h4 class="footer-heading">দ্রুত লিংক</h4>
-          <ul class="footer-links">
-            <li><a href="#hero">হোম</a></li>
-            <li><a href="#menu">মেনু</a></li>
-            <li><a href="#offer">অফার</a></li>
-            <li><a href="#why-us">কেন আমরা</a></li>
-            <li><a href="#reviews">রিভিউ</a></li>
-            <li><a href="#contact">যোগাযোগ</a></li>
-            <li><a href="/admin">অ্যাডমিন প্যানেল</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-heading">যোগাযোগ</h4>
-          <ul class="footer-contact">
-            <li><i class="fas fa-map-marker-alt"></i> {{ settings.address }}</li>
-            <li><i class="fas fa-phone-alt"></i> {{ settings.phone }}</li>
-            <li><i class="fas fa-envelope"></i> {{ settings.email }}</li>
-            <li><i class="fas fa-clock"></i> {{ settings.hours }}</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© ২০২৬ FoodCloud Premium। সমস্ত অধিকার সংরক্ষিত। ❤️ দিয়ে তৈরি বাংলাদেশে।</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast hidden">
-    <i class="fas fa-check-circle mr-2"></i><span id="toastMsg"></span>
   </div>
+</section>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<!-- WHY US -->
+<section class="py-16 bg-white" id="why-us">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="section-header reveal">
+      <span class="section-tag">কেন আমরা</span>
+      <h2 class="section-title">FoodCloud Premium কেন বেছে নেবেন?</h2>
+      <p class="section-sub">আমরা সেরা মানের সার্ভিস দেওয়ার প্রতিশ্রুতি দিচ্ছি</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="why-card reveal"><div class="why-icon-wrap"><i class="fas fa-bolt why-icon"></i></div><h3 class="why-title">দ্রুত ডেলিভারি</h3><p class="why-desc">মাত্র ৩০ মিনিটে আপনার দরজায় গরম খাবার পৌঁছে দেই।</p><span class="why-stat">গড় ৩০ মিনিট</span></div>
+      <div class="why-card reveal"><div class="why-icon-wrap"><i class="fas fa-leaf why-icon"></i></div><h3 class="why-title">তাজা উপকরণ</h3><p class="why-desc">প্রতিদিন তাজা ও মানসম্পন্ন উপকরণে রান্না করা হয়।</p><span class="why-stat">১০০% তাজা</span></div>
+      <div class="why-card reveal"><div class="why-icon-wrap"><i class="fas fa-shield-alt why-icon"></i></div><h3 class="why-title">নিরাপদ পেমেন্ট</h3><p class="why-desc">bKash পেমেন্টে সম্পূর্ণ নিরাপদ লেনদেন।</p><span class="why-stat">bKash Verified</span></div>
+      <div class="why-card reveal"><div class="why-icon-wrap"><i class="fas fa-headset why-icon"></i></div><h3 class="why-title">২৪/৭ সাপোর্ট</h3><p class="why-desc">যেকোনো সমস্যায় আমরা সর্বদা আপনার পাশে আছি।</p><span class="why-stat">সর্বক্ষণ সহায়তা</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section py-16" id="reviews">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="section-header reveal">
+      <span class="section-tag">গ্রাহকদের মতামত</span>
+      <h2 class="section-title">সন্তুষ্ট গ্রাহকরা কী বলছেন</h2>
+    </div>
+    <div class="reviews-slider-wrap">
+      <div class="reviews-track" id="reviewsTrack">
+        {% for review in reviews %}
+        <div class="review-card">
+          <div class="review-stars">{% for i in range(review.rating) %}★{% endfor %}</div>
+          <p class="review-text">"{{ review.text }}"</p>
+          <div class="review-author">
+            <div class="review-avatar">{{ review.name[0]|upper }}</div>
+            <div><div class="review-name">{{ review.name }}</div><div class="review-loc"><i class="fas fa-map-marker-alt mr-1" style="font-size:0.7rem;"></i>{{ review.location }}</div></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="py-16 bg-white" id="how-to">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="section-header reveal">
+      <span class="section-tag">অর্ডার প্রক্রিয়া</span>
+      <h2 class="section-title">মাত্র ৪ ধাপে অর্ডার করুন</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal"><div class="step-num">০১</div><div class="step-icon-wrap"><i class="fas fa-user-plus step-icon"></i></div><h3 class="step-title">রেজিস্ট্রেশন</h3><p class="step-desc">মোবাইল নম্বর দিয়ে দ্রুত অ্যাকাউন্ট তৈরি করুন।</p></div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal"><div class="step-num">০২</div><div class="step-icon-wrap"><i class="fas fa-shopping-bag step-icon"></i></div><h3 class="step-title">খাবার বাছুন</h3><p class="step-desc">মেনু থেকে পছন্দের খাবার কার্টে যোগ করুন।</p></div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal"><div class="step-num">০৩</div><div class="step-icon-wrap"><i class="fas fa-mobile-alt step-icon"></i></div><h3 class="step-title">bKash পেমেন্ট</h3><p class="step-desc">bKash-এ পেমেন্ট করে TxID দিন।</p></div>
+      <div class="process-connector"></div>
+      <div class="process-step reveal"><div class="step-num">০৪</div><div class="step-icon-wrap"><i class="fas fa-home step-icon"></i></div><h3 class="step-title">ডেলিভারি</h3><p class="step-desc">ট্র্যাক করুন এবং খাবার উপভোগ করুন!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="py-16 bg-gray-50" id="contact">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="section-header reveal">
+      <span class="section-tag">যোগাযোগ</span>
+      <h2 class="section-title">আমাদের সাথে যোগাযোগ করুন</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="reveal">
+        <div class="contact-info" style="display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2rem;">
+          <div class="contact-item"><div class="contact-icon-wrap"><i class="fas fa-phone"></i></div><div><div class="contact-label">ফোন</div><div class="contact-val">{{ settings.phone }}<br/>{{ settings.phone2 }}</div></div></div>
+          <div class="contact-item"><div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div><div><div class="contact-label">ইমেইল</div><div class="contact-val">{{ settings.email }}</div></div></div>
+          <div class="contact-item"><div class="contact-icon-wrap"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-label">ঠিকানা</div><div class="contact-val">{{ settings.address }}</div></div></div>
+          <div class="contact-item"><div class="contact-icon-wrap"><i class="fas fa-clock"></i></div><div><div class="contact-label">সেবার সময়</div><div class="contact-val">{{ settings.hours }}</div></div></div>
+        </div>
+        <div class="social-buttons">
+          <a href="https://wa.me/{{ settings.whatsapp }}" class="social-btn whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="{{ settings.facebook }}" class="social-btn facebook-btn" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+          <a href="tel:{{ settings.phone }}" class="social-btn phone-btn"><i class="fas fa-phone"></i> কল করুন</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <h3 class="form-title">বার্তা পাঠান</h3>
+        <div class="form-group"><label>আপনার নাম</label><input type="text" placeholder="নাম লিখুন" /></div>
+        <div class="form-group"><label>ফোন নম্বর</label><input type="tel" placeholder="০১XXXXXXXXX" /></div>
+        <div class="form-group"><label>বার্তা</label><textarea rows="4" placeholder="আপনার বার্তা লিখুন..."></textarea></div>
+        <button class="form-submit-btn" onclick="showToast('বার্তা পাঠানো হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।','check')"><i class="fas fa-paper-plane mr-2"></i>বার্তা পাঠান</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="max-w-7xl mx-auto px-4 footer-top">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></div>
+          FoodCloud Premium
+        </div>
+        <p class="footer-desc">সেরা মানের খাবার, দ্রুত ডেলিভারি। আপনার রান্নাঘর আমাদের হাতে।</p>
+        <div class="footer-social">
+          <a href="{{ settings.facebook }}" class="f-social-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/{{ settings.whatsapp }}" class="f-social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="{{ settings.instagram }}" class="f-social-btn" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">দ্রুত লিঙ্ক</h4>
+        <ul class="footer-links">
+          <li><a href="#menu">মেনু দেখুন</a></li>
+          <li><a href="#offer">বিশেষ অফার</a></li>
+          <li><a href="/track">অর্ডার ট্র্যাক</a></li>
+          <li><a href="/dashboard">আমার ড্যাশবোর্ড</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">অ্যাকাউন্ট</h4>
+        <ul class="footer-links">
+          {% if user %}
+          <li><a href="/dashboard">আমার প্রোফাইল</a></li>
+          <li><a href="/logout">লগআউট</a></li>
+          {% else %}
+          <li><a href="/login">লগইন করুন</a></li>
+          <li><a href="/register">নিবন্ধন করুন</a></li>
+          {% endif %}
+          <li><a href="/track">অর্ডার ট্র্যাক</a></li>
+          <li><a href="#contact">সাপোর্ট</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">যোগাযোগ</h4>
+        <ul class="footer-contact">
+          <li><i class="fas fa-phone"></i><span>{{ settings.phone }}</span></li>
+          <li><i class="fas fa-envelope"></i><span>{{ settings.email }}</span></li>
+          <li><i class="fas fa-map-marker-alt"></i><span>{{ settings.address }}</span></li>
+          <li><i class="fas fa-clock"></i><span>{{ settings.hours }}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FoodCloud Premium. সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/{{ settings.whatsapp }}" class="whatsapp-float" target="_blank" title="WhatsApp করুন">
+  <div class="whatsapp-pulse"></div>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <div class="cart-title"><i class="fas fa-shopping-bag mr-2" style="color:var(--primary);"></i>আমার কার্ট <span id="cartCount" style="background:var(--primary);color:#fff;padding:2px 8px;border-radius:50px;font-size:0.72rem;margin-left:4px;">0</span></div>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items-list" id="cartItemsList">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fas fa-shopping-bag"></i>
+      <p>কার্ট খালি</p>
+      <span>মেনু থেকে খাবার যোগ করুন</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>সাবটোটাল</span><span id="cartSubtotal">৳০</span></div>
+    <div class="coupon-row">
+      <input type="text" class="coupon-inp" id="couponInput" placeholder="কুপন কোড লিখুন..." />
+      <button class="coupon-btn" onclick="applyCoupon()">প্রয়োগ</button>
+    </div>
+    <div class="cart-discount hidden" id="discountRow"><span id="discountLabel">ডিসকাউন্ট</span><span id="discountAmt" style="color:#16a34a;">-৳০</span></div>
+    <div class="cart-total-row"><span>মোট পরিশোধযোগ্য</span><span class="cart-total-num" id="cartTotal">৳০</span></div>
+    <button class="checkout-btn" onclick="startCheckout()"><i class="fas fa-lock mr-2"></i>চেকআউট করুন</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay hidden" id="orderModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="modalTitle">ডেলিভারি তথ্য</h3>
+      <button class="modal-close" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Steps indicator -->
+    <div class="modal-steps">
+      <div class="modal-step">
+        <div class="step-circle active" id="sc1">১</div>
+        <span class="step-label active" id="sl1">ঠিকানা</span>
+      </div>
+      <div class="step-connector" id="con1"></div>
+      <div class="modal-step">
+        <div class="step-circle" id="sc2">২</div>
+        <span class="step-label" id="sl2">পেমেন্ট</span>
+      </div>
+      <div class="step-connector" id="con2"></div>
+      <div class="modal-step">
+        <div class="step-circle" id="sc3">৩</div>
+        <span class="step-label" id="sl3">সম্পন্ন</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Delivery Details -->
+    <div id="orderStep1" class="modal-body">
+      <div class="form-group">
+        <label>আপনার নাম *</label>
+        <input type="text" id="orderName" placeholder="পূর্ণ নাম" />
+      </div>
+      <div class="form-group">
+        <label>মোবাইল নম্বর *</label>
+        <input type="tel" id="orderPhone" placeholder="০১XXXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>ডেলিভারি ঠিকানা *</label>
+        <div class="location-input-wrap">
+          <input type="text" id="orderAddress" placeholder="বাসা/ফ্ল্যাট, রাস্তা, এলাকা..." oninput="onAddressInput(this.value)" autocomplete="off" />
+          <button class="location-detect-btn" onclick="detectLocation()"><i class="fas fa-location-arrow"></i>অবস্থান</button>
+          <div class="location-suggestions hidden" id="locationSuggestions"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>বিশেষ নির্দেশনা (ঐচ্ছিক)</label>
+        <textarea id="orderNote" rows="2" placeholder="যেমন: ৩য় তলা, পাশের গেট..."></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 2: Payment -->
+    <div id="orderStep2" class="modal-body hidden">
+      <div class="bkash-card">
+        <div class="bkash-logo">bK</div>
+        <div class="bkash-info">
+          <p>মার্চেন্ট নম্বরে সেন্ড মানি করুন</p>
+          <div class="bkash-number" id="bkashMerchantNum"></div>
+        </div>
+      </div>
+      <div class="bkash-amount-info">
+        এই নম্বরে <strong id="bkashAmountText">৳০</strong> পাঠান এবং নিচে আপনার bKash নম্বর ও লেনদেন আইডি (TxID) দিন।
+      </div>
+      <div class="form-group">
+        <label>আপনার bKash নম্বর *</label>
+        <input type="tel" id="bkashNumber" placeholder="০১XXXXXXXXX (যেখান থেকে পাঠিয়েছেন)" />
+      </div>
+      <div class="form-group">
+        <label>লেনদেন আইডি (TxID) *</label>
+        <input type="text" id="bkashTxid" placeholder="যেমন: AE12345678" style="text-transform:uppercase;" />
+      </div>
+      <div class="order-summary">
+        <div class="order-summary-title">অর্ডার সারসংক্ষেপ</div>
+        <div id="orderSummaryItems"></div>
+        <div class="order-summary-total"><span>মোট</span><span style="color:var(--primary);" id="orderSummaryTotal">৳০</span></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Success -->
+    <div id="orderStep3" class="modal-body hidden" style="text-align:center;">
+      <div class="success-icon">🎉</div>
+      <h3 style="font-size:1.3rem;font-weight:700;color:#1a1a1a;margin-bottom:0.5rem;">অর্ডার সম্পন্ন!</h3>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:1rem;">আপনার অর্ডার আমাদের কাছে পৌঁছেছে। আমরা শীঘ্রই নিশ্চিত করব।</p>
+      <div class="order-id-badge" id="successOrderId">FC...</div>
+      <p style="color:#888;font-size:0.82rem;margin-bottom:1.5rem;">এই আইডি দিয়ে আপনার অর্ডার ট্র্যাক করুন</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <a href="#" class="track-order-btn" id="trackSuccessBtn"><i class="fas fa-map-marker-alt"></i>অর্ডার ট্র্যাক করুন</a>
+        <a href="/dashboard" style="display:inline-flex;align-items:center;gap:0.4rem;padding:11px 22px;border-radius:50px;border:1.5px solid #e8e8e8;color:#666;font-size:0.88rem;font-weight:600;text-decoration:none;transition:all 0.2s;">আমার অর্ডার</a>
+      </div>
+    </div>
+
+    <div class="modal-footer" id="modalFooter">
+      <button class="modal-back-btn hidden" id="modalBackBtn" onclick="prevStep()"><i class="fas fa-chevron-left mr-1"></i>পেছনে</button>
+      <button class="modal-next-btn" id="modalNextBtn" onclick="nextStep()">পরবর্তী <i class="fas fa-chevron-right ml-1"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

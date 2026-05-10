@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লগইন — FoodCloud Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Hind Siliguri', sans-serif; background: #f7f7f7; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .auth-wrap { width: 100%; max-width: 400px; }
+    .auth-brand { text-align: center; margin-bottom: 1.5rem; }
+    .auth-logo { width: 60px; height: 60px; background: linear-gradient(135deg, #ff6b00, #ff3d00); border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.8rem; box-shadow: 0 8px 24px rgba(255,107,0,0.3); }
+    .auth-brand h1 { font-size: 1.4rem; font-weight: 700; color: #ff6b00; margin-bottom: 0.2rem; }
+    .auth-brand p { font-size: 0.82rem; color: #888; }
+    .auth-card { background: #fff; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 30px rgba(0,0,0,0.1); border: 1px solid #f0f0f0; }
+    .auth-title { font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.3rem; }
+    .auth-sub { font-size: 0.84rem; color: #888; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.82rem; color: #666; margin-bottom: 5px; font-weight: 500; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 0.9rem; }
+    .form-group input { width: 100%; background: #f7f7f7; border: 1.5px solid #e8e8e8; border-radius: 12px; padding: 12px 14px 12px 40px; color: #1a1a1a; font-family: 'Hind Siliguri', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus { border-color: #ff6b00; background: #fff; box-shadow: 0 0 0 3px rgba(255,107,0,0.1); }
+    .form-group input::placeholder { color: #bbb; }
+    .forgot-row { display: flex; justify-content: flex-end; margin-top: 4px; }
+    .forgot-link { font-size: 0.78rem; color: #ff6b00; text-decoration: none; }
+    .submit-btn { width: 100%; background: linear-gradient(135deg, #ff6b00, #ff3d00); color: #fff; border: none; padding: 14px; border-radius: 50px; font-family: 'Hind Siliguri', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 18px rgba(255,107,0,0.35); margin-top: 0.5rem; }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,107,0,0.5); }
+    .divider { text-align: center; color: #bbb; font-size: 0.82rem; margin: 1.2rem 0; position: relative; }
+    .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #eee; }
+    .divider span { background: #fff; padding: 0 10px; position: relative; }
+    .demo-box { background: #fff8f5; border: 1px dashed #ffd9bf; border-radius: 12px; padding: 0.8rem 1rem; text-align: center; }
+    .demo-box p { font-size: 0.8rem; color: #888; margin-bottom: 0.4rem; }
+    .demo-box strong { color: #ff6b00; font-family: monospace; }
+    .auth-footer { text-align: center; margin-top: 1.4rem; font-size: 0.85rem; color: #888; }
+    .auth-footer a { color: #ff6b00; font-weight: 600; text-decoration: none; }
+    .error-box { background: #fee2e2; border: 1px solid #fca5a5; color: #dc2626; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #888; font-size: 0.85rem; text-decoration: none; margin-top: 1.2rem; transition: color 0.2s; }
+    .back-link:hover { color: #ff6b00; }
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      </div>
+      <h1>FoodCloud Premium</h1>
+      <p>প্রিমিয়াম ফুড ডেলিভারি সার্ভিস</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 class="auth-title">স্বাগতম! 👋</h2>
+      <p class="auth-sub">অর্ডার করতে আপনার অ্যাকাউন্টে লগইন করুন</p>
+
+      {% if error %}
+      <div class="error-box"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <input type="hidden" name="next" value="{{ next_url }}" />
+        <div class="form-group">
+          <label>মোবাইল নম্বর</label>
+          <div class="input-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" name="phone" placeholder="০১XXXXXXXXX" required autofocus />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="password" placeholder="••••••••" required />
+          </div>
+        </div>
+        <button type="submit" class="submit-btn"><i class="fas fa-sign-in-alt"></i> লগইন করুন</button>
+      </form>
+
+      <div class="divider"><span>অথবা</span></div>
+
+      <div class="demo-box">
+        <p>ডেমো অ্যাকাউন্ট দিয়ে চেষ্টা করুন</p>
+        <strong>Phone: 01712000000 &nbsp;|&nbsp; Pass: demo123</strong>
+      </div>
+
+      <div class="auth-footer">
+        নতুন ব্যবহারকারী? <a href="/register">অ্যাকাউন্ট তৈরি করুন</a>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> ওয়েবসাইটে ফিরুন</a>
+    </div>
+  </div>
+</body>
+</html>

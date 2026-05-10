@@ -198,6 +198,7 @@
       <a href="#orders" class="nav-item" onclick="scrollTo('#orders')"><i class="fas fa-receipt"></i> অর্ডার সমূহ</a>
       <a href="#products" class="nav-item" onclick="scrollTo('#products')"><i class="fas fa-utensils"></i> প্রোডাক্ট সমূহ</a>
       <a href="#coupons" class="nav-item" onclick="scrollTo('#coupons')"><i class="fas fa-tag"></i> কুপন সমূহ</a>
+      <a href="#themes" class="nav-item" onclick="scrollTo('#themes')"><i class="fas fa-palette"></i> থিম সমূহ</a>
     </nav>
     <div class="sidebar-footer">
       <a href="/admin/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> লগআউট</a>
@@ -354,6 +355,74 @@
             {% endfor %}
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- THEMES -->
+    <div class="section" id="themes">
+      <div class="section-head">
+        <span class="section-title">থিম সমূহ</span>
+        <span class="section-tag">{{ themes|length }} টি থিম</span>
+      </div>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.85rem;margin-bottom:1.8rem;">প্রিভিউ দেখুন এবং আপনার পছন্দের থিম এক ক্লিকে সক্রিয় করুন।</p>
+      <div class="themes-grid">
+        {% for t in themes %}
+        <div class="theme-card {% if t.id == active_theme %}theme-active{% endif %}" id="tc-{{ t.id }}">
+          <div class="theme-mockup" style="background:{{ t.bg }}; border-color: {{ t.primary }}22;">
+            <div class="tm-bar" style="background:{{ t.bg }}cc; border-bottom-color:{{ t.primary }}33;">
+              <div class="tm-dot" style="background:{{ t.gradient }};"></div>
+              <div class="tm-line short" style="background:{{ t.primary }}55;"></div>
+              <div class="tm-line long" style="background:{{ t.primary }}33;"></div>
+            </div>
+            <div class="tm-hero" style="background:linear-gradient(135deg,{{ t.bg }},{{ t.bg_secondary }},{{ t.bg }});">
+              <div class="tm-hero-pill" style="background:{{ t.primary }}22; border-color:{{ t.primary }}55;"></div>
+              <div class="tm-hero-h" style="background:{{ t.gradient }};"></div>
+              <div class="tm-hero-sub" style="background:{{ t.primary }}22;"></div>
+              <div class="tm-hero-btn" style="background:{{ t.gradient }}; box-shadow:0 4px 12px {{ t.glow }};"></div>
+            </div>
+            <div class="tm-cards">
+              {% for i in range(3) %}
+              <div class="tm-card" style="background:{{ t.card }}; border-color:{{ t.primary }}22;">
+                <div class="tm-card-img" style="background:{{ t.primary }}22;"></div>
+                <div class="tm-card-line" style="background:{{ t.primary }}44;"></div>
+                <div class="tm-card-line short" style="background:{{ t.primary }}22;"></div>
+                <div class="tm-card-btn" style="background:{{ t.gradient }};"></div>
+              </div>
+              {% endfor %}
+            </div>
+            {% if t.id == active_theme %}
+            <div class="tm-active-badge" style="background:{{ t.gradient }};">
+              <i class="fas fa-check"></i> সক্রিয়
+            </div>
+            {% endif %}
+          </div>
+          <div class="theme-info">
+            <div class="theme-name-row">
+              <div>
+                <div class="theme-name">{{ t.name_bn }}</div>
+                <div class="theme-en">{{ t.name }}</div>
+              </div>
+              <div class="theme-swatch" style="background:{{ t.gradient }};"></div>
+            </div>
+            <div class="theme-desc">{{ t.desc }}</div>
+          </div>
+          <div class="theme-actions">
+            <a href="/?preview_theme={{ t.id }}" target="_blank" class="theme-preview-btn" style="border-color:{{ t.primary }}44; color:{{ t.primary }};">
+              <i class="fas fa-eye"></i> প্রিভিউ
+            </a>
+            {% if t.id == active_theme %}
+            <button class="theme-active-btn" style="background:{{ t.gradient }};box-shadow:0 4px 16px {{ t.glow }};">
+              <i class="fas fa-check"></i> সক্রিয়
+            </button>
+            {% else %}
+            <button class="theme-activate-btn" onclick="activateTheme('{{ t.id }}')" style="border-color:{{ t.primary }}55; color:{{ t.primary }};"
+              data-primary="{{ t.primary }}" data-gradient="{{ t.gradient }}" data-glow="{{ t.glow }}">
+              <i class="fas fa-magic"></i> সক্রিয় করুন
+            </button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
       </div>
     </div>
 

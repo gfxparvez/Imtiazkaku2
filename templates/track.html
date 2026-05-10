@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অর্ডার ট্র্যাকিং — FoodCloud Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root { --primary: {{ theme.primary }}; --primary-dark: {{ theme.primary_dark }}; --glow: {{ theme.glow }}; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Hind Siliguri', sans-serif; background: #f7f7f7; color: #1a1a1a; min-height: 100vh; }
+    .topbar { background: #fff; border-bottom: 1px solid #eee; padding: 0.9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .brand-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .brand-name { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .back-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: #fff; border: 1.5px solid #e8e8e8; color: #666; padding: 8px 16px; border-radius: 50px; font-family: 'Hind Siliguri', sans-serif; font-size: 0.83rem; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .main { max-width: 600px; margin: 0 auto; padding: 2.5rem 1.2rem; }
+    .page-title { text-align: center; margin-bottom: 2rem; }
+    .page-title h1 { font-size: 1.6rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.4rem; }
+    .page-title p { font-size: 0.9rem; color: #888; }
+    .search-card { background: #fff; border-radius: 20px; padding: 1.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #eee; margin-bottom: 1.5rem; }
+    .search-label { font-size: 0.85rem; font-weight: 600; color: #444; margin-bottom: 0.7rem; }
+    .search-row { display: flex; gap: 0.6rem; }
+    .search-input { flex: 1; background: #f7f7f7; border: 1.5px solid #e8e8e8; border-radius: 12px; padding: 12px 16px; color: #1a1a1a; font-family: 'Hind Siliguri', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; text-transform: uppercase; letter-spacing: 0.05em; }
+    .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(255,107,0,0.1); }
+    .search-input::placeholder { text-transform: none; letter-spacing: 0; color: #bbb; }
+    .search-btn { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border: none; padding: 12px 24px; border-radius: 12px; font-family: 'Hind Siliguri', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px var(--glow); white-space: nowrap; }
+    .search-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px var(--glow); }
+    .loading { text-align: center; padding: 2rem; color: #888; display: none; }
+    .loading i { font-size: 2rem; color: var(--primary); animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .result-card { background: #fff; border-radius: 20px; padding: 1.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #eee; display: none; }
+    .result-card.show { display: block; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .order-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+    .order-id-label { font-size: 0.78rem; color: #888; margin-bottom: 3px; }
+    .order-id-val { font-family: monospace; font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .status-main { text-align: right; }
+    .status-emoji { font-size: 1.5rem; }
+    .status-text { font-size: 0.88rem; font-weight: 700; color: #1a1a1a; }
+    .progress-wrap { margin-bottom: 1.5rem; }
+    .progress-bar-bg { background: #f0f0f0; border-radius: 50px; height: 8px; overflow: hidden; margin-bottom: 0.5rem; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); border-radius: 50px; transition: width 1s ease; }
+    .progress-pct { font-size: 0.78rem; color: var(--primary); font-weight: 600; text-align: right; }
+    .tracking-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.5rem; }
+    .tracking-step { display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem 0; position: relative; }
+    .tracking-step:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 44px; bottom: -8px; width: 2px; background: #eee; z-index: 0; }
+    .tracking-step.done::after { background: linear-gradient(180deg, var(--primary), var(--primary-dark)); }
+    .step-dot { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #e8e8e8; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; position: relative; z-index: 1; transition: all 0.3s; }
+    .tracking-step.done .step-dot { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px var(--glow); }
+    .tracking-step.current .step-dot { border-color: var(--primary); color: var(--primary); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 var(--glow); } 50% { box-shadow: 0 0 0 8px rgba(255,107,0,0); } }
+    .step-content { flex: 1; }
+    .step-name { font-size: 0.9rem; font-weight: 600; color: #1a1a1a; }
+    .tracking-step.pending-step .step-name { color: #bbb; }
+    .step-msg { font-size: 0.78rem; color: #888; margin-top: 2px; }
+    .order-details { background: #f7f7f7; border-radius: 14px; padding: 1rem; margin-bottom: 1.2rem; }
+    .detail-row { display: flex; justify-content: space-between; align-items: flex-start; font-size: 0.85rem; padding: 4px 0; }
+    .detail-row .key { color: #888; }
+    .detail-row .val { font-weight: 600; color: #1a1a1a; text-align: right; max-width: 60%; }
+    .detail-divider { border: none; border-top: 1px solid #eee; margin: 6px 0; }
+    .total-row .val { color: var(--primary); font-size: 1rem; }
+    .bkash-info { display: flex; align-items: center; gap: 0.5rem; background: #fff0f7; border: 1px solid #fbc4df; border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.83rem; color: #c0115c; font-weight: 600; }
+    .action-row { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+    .action-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 11px; border-radius: 50px; font-family: 'Hind Siliguri', sans-serif; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-order-again { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 4px 14px var(--glow); }
+    .btn-order-again:hover { transform: translateY(-1px); box-shadow: 0 8px 20px var(--glow); }
+    .btn-dashboard { background: #fff; border: 1.5px solid #e8e8e8; color: #666; }
+    .btn-dashboard:hover { border-color: var(--primary); color: var(--primary); }
+    .error-card { background: #fee2e2; border: 1px solid #fca5a5; border-radius: 14px; padding: 1.2rem; text-align: center; display: none; }
+    .error-card.show { display: block; }
+    .error-card i { font-size: 2rem; color: #dc2626; margin-bottom: 0.5rem; display: block; }
+    .error-card p { color: #dc2626; font-weight: 600; }
+    .tip-box { background: #fff8f5; border: 1px solid #ffd9bf; border-radius: 14px; padding: 1rem 1.2rem; }
+    .tip-box p { font-size: 0.82rem; color: #888; line-height: 1.7; }
+    .tip-box strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      </div>
+      <span class="brand-name">FoodCloud Premium</span>
+    </a>
+    <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> হোমে ফিরুন</a>
+  </div>
+
+  <div class="main">
+    <div class="page-title">
+      <h1>📦 অর্ডার ট্র্যাকিং</h1>
+      <p>আপনার অর্ডার আইডি দিয়ে রিয়েল-টাইম স্ট্যাটাস দেখুন</p>
+    </div>
+
+    <div class="search-card">
+      <div class="search-label">অর্ডার আইডি লিখুন</div>
+      <div class="search-row">
+        <input type="text" id="trackInput" class="search-input" placeholder="যেমন: FC20260510123456" value="{{ prefill_id }}" />
+        <button class="search-btn" onclick="trackOrder()"><i class="fas fa-search"></i> খুঁজুন</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading"><i class="fas fa-circle-notch"></i><p style="margin-top:0.5rem;">খোঁজা হচ্ছে...</p></div>
+
+    <div class="error-card" id="errorCard">
+      <i class="fas fa-exclamation-circle"></i>
+      <p id="errorMsg">অর্ডার পাওয়া যায়নি।</p>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="order-header">
+        <div>
+          <div class="order-id-label">অর্ডার আইডি</div>
+          <div class="order-id-val" id="rOrderId"></div>
+        </div>
+        <div class="status-main">
+          <div class="status-emoji" id="rStatusEmoji"></div>
+          <div class="status-text" id="rStatusText"></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-pct" id="progressPct"></div>
+      </div>
+
+      <div class="tracking-steps" id="trackingSteps">
+        <div class="tracking-step" id="ts-pending">
+          <div class="step-dot"><i class="fas fa-clock"></i></div>
+          <div class="step-content"><div class="step-name">অর্ডার প্রাপ্তি</div><div class="step-msg">অর্ডার পাওয়া হয়েছে</div></div>
+        </div>
+        <div class="tracking-step" id="ts-confirmed">
+          <div class="step-dot"><i class="fas fa-check"></i></div>
+          <div class="step-content"><div class="step-name">নিশ্চিত</div><div class="step-msg">অর্ডার নিশ্চিত করা হয়েছে</div></div>
+        </div>
+        <div class="tracking-step" id="ts-preparing">
+          <div class="step-dot"><i class="fas fa-utensils"></i></div>
+          <div class="step-content"><div class="step-name">প্রস্তুত হচ্ছে</div><div class="step-msg">আপনার খাবার রান্না হচ্ছে</div></div>
+        </div>
+        <div class="tracking-step" id="ts-delivery">
+          <div class="step-dot"><i class="fas fa-motorcycle"></i></div>
+          <div class="step-content"><div class="step-name">ডেলিভারিতে</div><div class="step-msg">রাইডার আসছেন</div></div>
+        </div>
+        <div class="tracking-step" id="ts-delivered">
+          <div class="step-dot"><i class="fas fa-home"></i></div>
+          <div class="step-content"><div class="step-name">পৌঁছে গেছে</div><div class="step-msg">ধন্যবাদ! উপভোগ করুন</div></div>
+        </div>
+      </div>
+
+      <div class="order-details">
+        <div class="detail-row"><span class="key">গ্রাহক</span><span class="val" id="rName"></span></div>
+        <div class="detail-row"><span class="key">ঠিকানা</span><span class="val" id="rAddress"></span></div>
+        <div class="detail-row"><span class="key">অর্ডারের সময়</span><span class="val" id="rDate"></span></div>
+        <hr class="detail-divider"/>
+        <div class="detail-row total-row"><span class="key" style="font-weight:700;">মোট</span><span class="val" id="rTotal"></span></div>
+      </div>
+
+      <div class="bkash-info" id="rBkash" style="margin-bottom:1.2rem;">
+        <i class="fas fa-mobile-alt"></i>
+        <span id="rBkashText">bKash পেমেন্ট যাচাই বাকি</span>
+      </div>
+
+      <div class="action-row">
+        <a href="/" class="action-btn btn-order-again"><i class="fas fa-plus"></i> আবার অর্ডার করুন</a>
+        <a href="/dashboard" class="action-btn btn-dashboard"><i class="fas fa-list"></i> আমার অর্ডার</a>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:1.5rem;" id="tipBox">
+      <p>💡 <strong>টিপ:</strong> অর্ডার করার পরে আপনাকে একটি <strong>ট্র্যাকিং আইডি</strong> দেওয়া হবে। সেই আইডি দিয়ে এখানে আপনার অর্ডারের অবস্থান জানুন।</p>
+    </div>
+  </div>
+
+  <script>
+    const statusOrder = ['pending','confirmed','preparing','out_for_delivery','delivered'];
+    const statusEmojis = { pending:'⏳', confirmed:'✅', preparing:'👨‍🍳', out_for_delivery:'🛵', delivered:'🎉' };
+
+    function updateSteps(status) {
+      const idx = statusOrder.indexOf(status);
+      const stepIds = ['ts-pending','ts-confirmed','ts-preparing','ts-delivery','ts-delivered'];
+      stepIds.forEach((id,i) => {
+        const el = document.getElementById(id);
+        el.className = 'tracking-step';
+        if (i < idx) { el.classList.add('done'); }
+        else if (i === idx) { el.classList.add('done','current'); }
+        else { el.classList.add('pending-step'); }
+      });
+    }
+
+    async function trackOrder() {
+      const oid = document.getElementById('trackInput').value.trim();
+      if (!oid) { alert('অর্ডার আইডি দিন'); return; }
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('resultCard').classList.remove('show');
+      document.getElementById('errorCard').classList.remove('show');
+      document.getElementById('tipBox').style.display = 'none';
+      try {
+        const res = await fetch('/api/track', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({order_id: oid}) });
+        const data = await res.json();
+        document.getElementById('loading').style.display = 'none';
+        if (!data.success) {
+          document.getElementById('errorMsg').textContent = data.message;
+          document.getElementById('errorCard').classList.add('show');
+          document.getElementById('tipBox').style.display = 'block';
+          return;
+        }
+        const o = data.order;
+        document.getElementById('rOrderId').textContent = o.id;
+        document.getElementById('rStatusEmoji').textContent = statusEmojis[o.status] || '📦';
+        document.getElementById('rStatusText').textContent = o.status_label;
+        document.getElementById('progressFill').style.width = o.progress + '%';
+        document.getElementById('progressPct').textContent = o.progress + '%';
+        document.getElementById('rName').textContent = o.name;
+        document.getElementById('rAddress').textContent = o.address || 'N/A';
+        document.getElementById('rDate').textContent = (o.created_at||'').replace('T',' ').slice(0,16);
+        document.getElementById('rTotal').textContent = '৳' + o.total;
+        document.getElementById('rBkashText').textContent = 'bKash: ' + o.payment_status + (o.bkash_txid ? ' | TxID: ' + o.bkash_txid : '');
+        updateSteps(o.status);
+        document.getElementById('resultCard').classList.add('show');
+      } catch(e) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('errorMsg').textContent = 'সার্ভার ত্রুটি। আবার চেষ্টা করুন।';
+        document.getElementById('errorCard').classList.add('show');
+        document.getElementById('tipBox').style.display = 'block';
+      }
+    }
+
+    document.getElementById('trackInput').addEventListener('keydown', e => { if (e.key === 'Enter') trackOrder(); });
+    window.addEventListener('DOMContentLoaded', () => {
+      const v = document.getElementById('trackInput').value.trim();
+      if (v) trackOrder();
+    });
+  </script>
+</body>
+</html>
