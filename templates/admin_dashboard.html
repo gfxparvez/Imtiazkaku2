@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — FoodCloud Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Hind Siliguri', sans-serif; background: #0d0d0d; color: #fff; display: flex; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      background: #111; border-right: 1px solid rgba(255,107,0,0.12);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; height: 100vh;
+      z-index: 100; transition: transform 0.3s;
+    }
+    .sidebar-logo {
+      padding: 1.5rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .sidebar-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #ff6b00, #ff3d00);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .sidebar-logo-text { font-size: 1rem; font-weight: 700; background: linear-gradient(135deg, #ff6b00, #ff3d00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .sidebar-logo-sub { font-size: 0.65rem; color: rgba(255,255,255,0.35); }
+    nav { flex: 1; padding: 1rem 0.7rem; }
+    .nav-section { font-size: 0.65rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.8rem 0.6rem 0.4rem; }
+    .nav-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 10px 14px; border-radius: 12px;
+      color: rgba(255,255,255,0.55); font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s; margin-bottom: 2px;
+      text-decoration: none;
+    }
+    .nav-item i { width: 18px; text-align: center; font-size: 0.95rem; }
+    .nav-item:hover { background: rgba(255,107,0,0.08); color: #ff6b00; }
+    .nav-item.active { background: rgba(255,107,0,0.12); color: #ff6b00; font-weight: 600; }
+    .sidebar-footer { padding: 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    .logout-btn {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 10px 14px; border-radius: 12px;
+      color: rgba(239,68,68,0.7); font-size: 0.88rem;
+      cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .logout-btn:hover { background: rgba(239,68,68,0.1); color: #ef4444; }
+
+    /* MAIN CONTENT */
+    .main { margin-left: 240px; flex: 1; padding: 2rem; min-height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .topbar h1 { font-size: 1.5rem; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 1rem; }
+    .topbar-badge {
+      background: rgba(255,107,0,0.12); border: 1px solid rgba(255,107,0,0.3);
+      color: #ff6b00; padding: 6px 16px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .view-site {
+      background: linear-gradient(135deg, #ff6b00, #ff3d00);
+      color: #fff; padding: 8px 20px; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      transition: all 0.3s; box-shadow: 0 4px 14px rgba(255,107,0,0.3);
+    }
+    .view-site:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,107,0,0.5); }
+
+    /* STATS GRID */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: #161616; border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px; padding: 1.4rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all 0.3s;
+    }
+    .stat-card:hover { border-color: rgba(255,107,0,0.2); transform: translateY(-2px); }
+    .stat-icon {
+      width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .stat-icon.orange { background: rgba(255,107,0,0.12); color: #ff6b00; }
+    .stat-icon.green { background: rgba(34,197,94,0.12); color: #22c55e; }
+    .stat-icon.blue { background: rgba(59,130,246,0.12); color: #60a5fa; }
+    .stat-icon.purple { background: rgba(168,85,247,0.12); color: #c084fc; }
+    .stat-num { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+    /* SECTION */
+    .section { background: #161616; border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; }
+    .section-title { font-size: 1rem; font-weight: 700; }
+    .section-tag {
+      background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.25);
+      color: #ff6b00; padding: 4px 12px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 14px 10px; }
+    td { padding: 10px 14px; font-size: 0.88rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .order-id { font-family: monospace; color: #ff6b00; font-weight: 600; font-size: 0.82rem; }
+    .status-badge {
+      padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; display: inline-block;
+    }
+    .status-pending { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+    .status-preparing { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+    .status-delivered { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+    .status-cancelled { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+    /* STATUS SELECT */
+    .status-select {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; border-radius: 8px; padding: 5px 10px;
+      font-family: 'Hind Siliguri', sans-serif; font-size: 0.82rem;
+      cursor: pointer; outline: none;
+    }
+    .status-select:focus { border-color: rgba(255,107,0,0.4); }
+
+    /* PRODUCTS */
+    .product-row { display: flex; align-items: center; gap: 1rem; }
+    .product-img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .product-name { font-weight: 600; font-size: 0.9rem; }
+    .product-cat {
+      font-size: 0.72rem; color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.06); border-radius: 50px;
+      padding: 2px 8px; display: inline-block; margin-top: 2px;
+    }
+    .price-tag { color: #ff6b00; font-weight: 700; font-size: 0.95rem; }
+
+    /* BADGE */
+    .badge { padding: 3px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 600; }
+    .badge-popular { background: rgba(255,107,0,0.12); color: #ff6b00; border: 1px solid rgba(255,107,0,0.25); }
+    .badge-new { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+    .badge-spicy { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+    .badge-offer { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+
+    /* COUPONS */
+    .coupon-card {
+      background: rgba(255,107,0,0.05); border: 1px dashed rgba(255,107,0,0.25);
+      border-radius: 14px; padding: 1rem 1.2rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .coupon-code { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #ff6b00; }
+    .coupon-info { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+    .coupon-value { font-size: 1rem; font-weight: 700; color: #22c55e; }
+    .coupons-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    /* EMPTY */
+    .empty-state { text-align: center; padding: 2rem; color: rgba(255,255,255,0.3); font-size: 0.9rem; }
+
+    /* MOBILE */
+    .hamburger { display: none; background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer; }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 1rem; }
+      .hamburger { display: block; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar h1 { font-size: 1.2rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 8px 8px; }
+    }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99; }
+    .overlay.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-text">FoodCloud</div>
+        <div class="sidebar-logo-sub">Admin Panel</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-section">মূল মেনু</div>
+      <a href="/admin" class="nav-item active"><i class="fas fa-chart-pie"></i> ড্যাশবোর্ড</a>
+      <div class="nav-section">ম্যানেজমেন্ট</div>
+      <a href="#orders" class="nav-item" onclick="scrollTo('#orders')"><i class="fas fa-receipt"></i> অর্ডার সমূহ</a>
+      <a href="#products" class="nav-item" onclick="scrollTo('#products')"><i class="fas fa-utensils"></i> প্রোডাক্ট সমূহ</a>
+      <a href="#coupons" class="nav-item" onclick="scrollTo('#coupons')"><i class="fas fa-tag"></i> কুপন সমূহ</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/admin/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> লগআউট</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button class="hamburger" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+        <h1>ড্যাশবোর্ড 📊</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-badge"><i class="fas fa-user-shield" style="margin-right:5px;"></i>Admin</span>
+        <a href="/" target="_blank" class="view-site"><i class="fas fa-external-link-alt" style="margin-right:5px;"></i>ওয়েবসাইট দেখুন</a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-receipt"></i></div>
+        <div>
+          <div class="stat-num">{{ total_orders }}</div>
+          <div class="stat-label">মোট অর্ডার</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-taka-sign"></i></div>
+        <div>
+          <div class="stat-num">৳{{ "{:,}".format(total_revenue) }}</div>
+          <div class="stat-label">মোট রেভিনিউ</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-utensils"></i></div>
+        <div>
+          <div class="stat-num">{{ total_products }}</div>
+          <div class="stat-label">মোট প্রোডাক্ট</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="stat-num">{{ pending_orders }}</div>
+          <div class="stat-label">পেন্ডিং অর্ডার</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="section" id="orders">
+      <div class="section-head">
+        <span class="section-title">সাম্প্রতিক অর্ডার সমূহ</span>
+        <span class="section-tag">{{ total_orders }} টি অর্ডার</span>
+      </div>
+      {% if recent_orders %}
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>অর্ডার আইডি</th>
+              <th>নাম</th>
+              <th>ফোন</th>
+              <th>মোট</th>
+              <th>কুপন</th>
+              <th>স্ট্যাটাস</th>
+              <th>তারিখ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td><span class="order-id">{{ order.id }}</span></td>
+              <td>{{ order.name or '—' }}</td>
+              <td>{{ order.phone or '—' }}</td>
+              <td class="price-tag">৳{{ order.total }}</td>
+              <td>
+                {% if order.coupon %}
+                  <span class="badge badge-popular">{{ order.coupon }}</span>
+                {% else %}—{% endif %}
+              </td>
+              <td>
+                <select class="status-select" onchange="updateStatus('{{ order.id }}', this.value)">
+                  <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>পেন্ডিং</option>
+                  <option value="preparing" {% if order.status == 'preparing' %}selected{% endif %}>প্রস্তুত হচ্ছে</option>
+                  <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>ডেলিভারড</option>
+                  <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>বাতিল</option>
+                </select>
+              </td>
+              <td style="color:rgba(255,255,255,0.4);font-size:0.78rem;">{{ order.created_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state"><i class="fas fa-inbox" style="font-size:2rem;margin-bottom:0.5rem;display:block;"></i>এখনো কোনো অর্ডার নেই</div>
+      {% endif %}
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="section" id="products">
+      <div class="section-head">
+        <span class="section-title">প্রোডাক্ট সমূহ</span>
+        <span class="section-tag">{{ total_products }} টি আইটেম</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>প্রোডাক্ট</th>
+              <th>ক্যাটাগরি</th>
+              <th>মূল্য</th>
+              <th>রেটিং</th>
+              <th>রিভিউ</th>
+              <th>ব্যাজ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in products %}
+            <tr>
+              <td>
+                <div class="product-row">
+                  <img src="{{ p.image }}" alt="{{ p.name }}" class="product-img" />
+                  <div>
+                    <div class="product-name">{{ p.name }}</div>
+                    <div class="product-cat">{{ p.name_en }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                {% for cat in categories %}
+                  {% if cat.slug == p.cat %}{{ cat.icon }} {{ cat.name }}{% endif %}
+                {% endfor %}
+              </td>
+              <td class="price-tag">৳{{ p.price }}</td>
+              <td>⭐ {{ p.rating }}</td>
+              <td style="color:rgba(255,255,255,0.5);">{{ p.reviews }}</td>
+              <td>
+                {% if p.badge %}
+                  <span class="badge badge-{{ p.badge }}">
+                    {% if p.badge == 'popular' %}সেরা বিক্রি
+                    {% elif p.badge == 'new' %}নতুন
+                    {% elif p.badge == 'spicy' %}ঝাল
+                    {% elif p.badge == 'offer' %}অফার
+                    {% endif %}
+                  </span>
+                {% else %}—{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COUPONS -->
+    <div class="section" id="coupons">
+      <div class="section-head">
+        <span class="section-title">কুপন সমূহ</span>
+        <span class="section-tag">{{ coupons|length }} টি কুপন</span>
+      </div>
+      <div class="coupons-list">
+        {% for coupon in coupons %}
+        <div class="coupon-card">
+          <div>
+            <div class="coupon-code">{{ coupon.code }}</div>
+            <div class="coupon-info">সর্বনিম্ন অর্ডার: ৳{{ coupon.min_order }}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="coupon-value">
+              {% if coupon.type == 'flat' %}৳{{ coupon.value }} ছাড়
+              {% else %}{{ coupon.value }}% ছাড়{% endif %}
+            </div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">
+              {% if coupon.active %}<span style="color:#22c55e;">● সক্রিয়</span>{% else %}<span style="color:#f87171;">● নিষ্ক্রিয়</span>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function updateStatus(orderId, status) {
+      fetch(`/admin/order/${orderId}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      }).then(r => r.json()).then(data => {
+        if (data.success) {
+          const toast = document.createElement('div');
+          toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(34,197,94,0.9);color:#fff;padding:10px 24px;border-radius:50px;font-size:0.88rem;font-weight:600;z-index:9999;';
+          toast.textContent = 'স্ট্যাটাস আপডেট হয়েছে ✓';
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 2500);
+        }
+      });
+    }
+
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('show');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    document.querySelectorAll('.nav-item[onclick]').forEach(el => {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeSidebar();
+        const target = this.getAttribute('href');
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

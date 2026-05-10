@@ -1,0 +1,280 @@
+{
+  "settings": {
+    "brand_name": "FoodCloud Premium",
+    "tagline": "প্রিমিয়াম ফুড ডেলিভারি",
+    "phone": "+880 1712-345678",
+    "phone2": "+880 1812-987654",
+    "email": "info@foodcloudbd.com",
+    "address": "১২৩, ধানমন্ডি ২৭ নম্বর রোড, ঢাকা - ১২০৯",
+    "whatsapp": "8801712345678",
+    "hours": "সকাল ১০টা - রাত ১১টা",
+    "facebook": "https://facebook.com",
+    "instagram": "https://instagram.com",
+    "offer_code": "WELCOME50",
+    "offer_text": "প্রথম অর্ডারে ৫০৳ ছাড়!"
+  },
+  "admin": {
+    "username": "adminxd",
+    "password": "passxd"
+  },
+  "categories": [
+    {"slug": "burger", "name": "বার্গার", "icon": "🍔"},
+    {"slug": "pizza", "name": "পিজ্জা", "icon": "🍕"},
+    {"slug": "biryani", "name": "বিরিয়ানি", "icon": "🍛"},
+    {"slug": "grill", "name": "গ্রিল", "icon": "🍖"},
+    {"slug": "drinks", "name": "ড্রিংকস", "icon": "🥤"},
+    {"slug": "dessert", "name": "ডেজার্ট", "icon": "🍰"},
+    {"slug": "fastfood", "name": "ফাস্ট ফুড", "icon": "🌯"}
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "চিকেন বার্গার",
+      "name_en": "Chicken Burger",
+      "desc": "জুসি চিকেন প্যাটি, ক্রিসপি লেটুস, টমেটো ও বিশেষ সস দিয়ে তৈরি প্রিমিয়াম চিকেন বার্গার।",
+      "price": 299,
+      "cat": "burger",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.8,
+      "reviews": 312,
+      "badge": "popular",
+      "available": true
+    },
+    {
+      "id": "p2",
+      "name": "বিফ পিজ্জা",
+      "name_en": "Beef Pizza",
+      "desc": "টেন্ডার বিফ, মজারেলা চিজ ও ফ্রেশ সবজি দিয়ে তৈরি ক্রিসপি বিফ পিজ্জা।",
+      "price": 699,
+      "cat": "pizza",
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.9,
+      "reviews": 245,
+      "badge": "offer",
+      "available": true
+    },
+    {
+      "id": "p3",
+      "name": "ফ্রায়েড চিকেন বাকেট",
+      "name_en": "Fried Chicken Bucket",
+      "desc": "কুড়কুড়ে ক্রিসপি ফ্রায়েড চিকেনের বাকেট, সাথে ফ্রেঞ্চ ফ্রাই ও ডিপ সস।",
+      "price": 399,
+      "cat": "fastfood",
+      "image": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.7,
+      "reviews": 189,
+      "badge": "popular",
+      "available": true
+    },
+    {
+      "id": "p4",
+      "name": "চিকেন শাওয়ার্মা",
+      "name_en": "Chicken Shawarma",
+      "desc": "মশলাদার গ্রিলড চিকেন, গার্লিক সস ও সবজি দিয়ে মোড়ানো ক্লাসিক শাওয়ার্মা।",
+      "price": 249,
+      "cat": "fastfood",
+      "image": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.6,
+      "reviews": 278,
+      "badge": null,
+      "available": true
+    },
+    {
+      "id": "p5",
+      "name": "স্পেশাল কাচ্চি",
+      "name_en": "Special Kacchi",
+      "desc": "নরম খাসির মাংস ও সুগন্ধি বাসমতী চাল দিয়ে তৈরি আমাদের সিগনেচার স্পেশাল কাচ্চি বিরিয়ানি।",
+      "price": 499,
+      "cat": "biryani",
+      "image": "https://images.unsplash.com/photo-1563379091339-03246963d958?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.9,
+      "reviews": 534,
+      "badge": "popular",
+      "available": true
+    },
+    {
+      "id": "p6",
+      "name": "চিজ স্যান্ডউইচ",
+      "name_en": "Cheese Sandwich",
+      "desc": "মেল্টেড চিজ, গ্রিলড চিকেন ও তাজা সবজি দিয়ে তৈরি গরম চিজ স্যান্ডউইচ।",
+      "price": 199,
+      "cat": "fastfood",
+      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.4,
+      "reviews": 142,
+      "badge": null,
+      "available": true
+    },
+    {
+      "id": "p7",
+      "name": "গ্রিল চিকেন",
+      "name_en": "Grill Chicken",
+      "desc": "বিশেষ মশলায় ম্যারিনেট করে গ্রিল করা সম্পূর্ণ মুরগি। সাথে গ্রিলড সবজি ও সস।",
+      "price": 549,
+      "cat": "grill",
+      "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.8,
+      "reviews": 367,
+      "badge": "popular",
+      "available": true
+    },
+    {
+      "id": "p8",
+      "name": "স্পাইসি নুডলস",
+      "name_en": "Spicy Noodles",
+      "desc": "ঝাল মশলায় তৈরি স্পাইসি নুডলস, সাথে চিকেন ও তাজা সবজির মিশ্রণ।",
+      "price": 289,
+      "cat": "fastfood",
+      "image": "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.5,
+      "reviews": 198,
+      "badge": "spicy",
+      "available": true
+    },
+    {
+      "id": "p9",
+      "name": "কোল্ড কফি",
+      "name_en": "Cold Coffee",
+      "desc": "ক্রিমি ও রিফ্রেশিং কোল্ড কফি। গরমের দিনে মনকে চাঙ্গা করতে পারফেক্ট।",
+      "price": 149,
+      "cat": "drinks",
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.6,
+      "reviews": 223,
+      "badge": "new",
+      "available": true
+    },
+    {
+      "id": "p10",
+      "name": "চকলেট কেক",
+      "name_en": "Chocolate Cake",
+      "desc": "রিচ ডার্ক চকলেট দিয়ে তৈরি মইস্ট কেক। প্রতিটি একটুকরো হবে আপনার দিনটি মিষ্টি।",
+      "price": 199,
+      "cat": "dessert",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80",
+      "rating": 4.7,
+      "reviews": 176,
+      "badge": "new",
+      "available": true
+    }
+  ],
+  "coupons": [
+    {
+      "code": "WELCOME50",
+      "type": "flat",
+      "value": 50,
+      "message": "৫০৳ ছাড় পেয়েছেন! 🎉",
+      "min_order": 200,
+      "active": true
+    },
+    {
+      "code": "FOOD10",
+      "type": "percent",
+      "value": 10,
+      "message": "১০% ছাড় পেয়েছেন! 🎉",
+      "min_order": 300,
+      "active": true
+    }
+  ],
+  "reviews": [
+    {
+      "name": "রাহেলা বেগম",
+      "avatar": "রা",
+      "location": "ধানমন্ডি, ঢাকা",
+      "rating": 5,
+      "text": "খাবারের টেস্ট অনেক ভালো ছিল 😍 চিকেন বার্গারটা সত্যিই অসাধারণ! ডেলিভারিও খুব ফাস্ট ছিল।"
+    },
+    {
+      "name": "কামরুল হাসান",
+      "avatar": "কা",
+      "location": "গুলশান, ঢাকা",
+      "rating": 5,
+      "text": "ডেলিভারি অনেক ফাস্ট ছিল ❤️ মাত্র ২৫ মিনিটে পেলাম। স্পেশাল কাচ্চি অনেক মজার।"
+    },
+    {
+      "name": "নাফিসা আক্তার",
+      "avatar": "না",
+      "location": "মিরপুর, ঢাকা",
+      "rating": 5,
+      "text": "প্যাকেজিং এবং উপস্থাপনা দেখলে মন ভরে যায়। খাবারের মান অত্যন্ত উচ্চ। FoodCloud সেরা!"
+    },
+    {
+      "name": "তানভীর আহমেদ",
+      "avatar": "তা",
+      "location": "উত্তরা, ঢাকা",
+      "rating": 5,
+      "text": "গ্রিল চিকেন এবং কোল্ড কফি একসাথে অর্ডার করেছিলাম। দুটোই অবিশ্বাস্য সুস্বাদু! 🔥"
+    },
+    {
+      "name": "সাবিনা ইয়াসমিন",
+      "avatar": "সা",
+      "location": "বনানী, ঢাকা",
+      "rating": 5,
+      "text": "গ্রাহক সেবা অত্যন্ত চমৎকার। WELCOME50 কুপন দিয়ে ৫০৳ বাঁচলাম! বারবার অর্ডার করব।"
+    },
+    {
+      "name": "মাহমুদুল হক",
+      "avatar": "মা",
+      "location": "মোহাম্মদপুর, ঢাকা",
+      "rating": 5,
+      "text": "বিফ পিজ্জা খেয়ে মনে হলো রেস্তোরাঁতে বসে খাচ্ছি! এত ভালো অনলাইন ফুড আগে পাইনি। 🍕"
+    }
+  ],
+  "orders": [
+    {
+      "id": "FC1001",
+      "items": [{"name": "চিকেন বার্গার", "qty": 2, "price": 299}, {"name": "কোল্ড কফি", "qty": 1, "price": 149}],
+      "total": 747,
+      "name": "রাহেলা বেগম",
+      "phone": "01712345678",
+      "address": "ধানমন্ডি, ঢাকা",
+      "coupon": "",
+      "status": "delivered",
+      "created_at": "2026-05-10 10:15:00"
+    },
+    {
+      "id": "FC1002",
+      "items": [{"name": "স্পেশাল কাচ্চি", "qty": 1, "price": 499}, {"name": "চকলেট কেক", "qty": 2, "price": 199}],
+      "total": 897,
+      "name": "কামরুল হাসান",
+      "phone": "01812987654",
+      "address": "গুলশান, ঢাকা",
+      "coupon": "WELCOME50",
+      "status": "delivered",
+      "created_at": "2026-05-10 11:30:00"
+    },
+    {
+      "id": "FC1003",
+      "items": [{"name": "বিফ পিজ্জা", "qty": 1, "price": 699}, {"name": "কোল্ড কফি", "qty": 2, "price": 149}],
+      "total": 997,
+      "name": "নাফিসা আক্তার",
+      "phone": "01912345678",
+      "address": "মিরপুর, ঢাকা",
+      "coupon": "FOOD10",
+      "status": "preparing",
+      "created_at": "2026-05-10 12:45:00"
+    },
+    {
+      "id": "FC1004",
+      "items": [{"name": "গ্রিল চিকেন", "qty": 1, "price": 549}],
+      "total": 549,
+      "name": "তানভীর আহমেদ",
+      "phone": "01612345678",
+      "address": "উত্তরা, ঢাকা",
+      "coupon": "",
+      "status": "pending",
+      "created_at": "2026-05-10 13:20:00"
+    },
+    {
+      "id": "FC1005",
+      "items": [{"name": "ফ্রায়েড চিকেন বাকেট", "qty": 2, "price": 399}],
+      "total": 798,
+      "name": "মাহমুদুল হক",
+      "phone": "01512345678",
+      "address": "মোহাম্মদপুর, ঢাকা",
+      "coupon": "",
+      "status": "pending",
+      "created_at": "2026-05-10 14:00:00"
+    }
+  ]
+}
